@@ -34,6 +34,7 @@ npm run chat:ada    # Ada, the Naija A.L.I.C.E.
 npm run chat:jabber # Jabber, in the style of Jabberwacky
 npm run chat:amebo  # Amebo, the Naija learning bot
 npm run web         # web page at http://localhost:8080/apps/web/
+npm run npc-server  # NPC server for Godot, Unity and other engines (port 7701)
 npm test
 ```
 
@@ -108,7 +109,7 @@ console.log(ada.respond('Wetin be your name?'));
 | --- | --- |
 | `packages/core` | The engine. Tiny, no dependencies. |
 | `packages/brains` | Brains: ELIZA scripts, PARRY reply files and settings. See its README to edit or extend them. |
-| `packages/npc-kit` | Coming later: game NPCs for three.js, Godot and Unity. |
+| `packages/npc-kit` | Game NPCs: JS and three.js helpers, a local server for Godot, Unity and other engines, engine scripts and a three.js demo. |
 | `packages/museum` | Coming later: a 3D museum where you pick an era and a machine. |
 | `apps/terminal` | Terminal chat. |
 | `apps/web` | Plain web chat page. |

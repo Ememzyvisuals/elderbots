@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elderbots NPC kit: three.js demo</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0d0d; font: 15px/1.4 system-ui, sans-serif; color: #eee; }
+  #stage { position: fixed; inset: 0; }
+  #hud { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 14px 20px; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  #who { align-self: center; min-width: 220px; color: #ffcf70; }
+  #say { flex: 1; font: inherit; color: #111; border: 0; border-radius: 8px; padding: 10px 14px; }
+  #say:disabled { opacity: .5; }
+  #help { position: fixed; left: 20px; top: 16px; color: #cfcfcf; text-shadow: 0 1px 3px #000; max-width: 520px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.187.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="help">Walk with W A S D. Go close to someone and type to talk. The others gist among themselves.</div>
+<form id="hud">
+  <span id="who">Nobody nearby</span>
+  <input id="say" autocomplete="off" placeholder="Walk up to someone to talk" disabled aria-label="Your message">
+</form>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

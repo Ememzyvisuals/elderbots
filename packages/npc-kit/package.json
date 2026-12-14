@@ -1,0 +1,11 @@
+{
+  "name": "@elderbots/npc-kit",
+  "version": "0.1.0",
+  "description": "Game characters that talk with Elderbots brains: three.js helpers, a local server for Godot, Unity and other engines, and engine scripts. No LLM.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./three": "./src/three.js", "./server": "./server/server.js" },
+  "files": ["src", "server", "godot", "unity", "examples"],
+  "bin": { "elderbots-server": "server/server.js" },
+  "license": "UNLICENSED"
+}

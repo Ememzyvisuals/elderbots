@@ -26,7 +26,8 @@
     "chat:jabber": "node apps/terminal/chat.js jabberEn",
     "chat:amebo": "node apps/terminal/chat.js jabberNaija",
     "chat:sbaitso": "node apps/terminal/chat.js sbaitsoEn",
-    "chat:sabi": "node apps/terminal/chat.js sbaitsoNaija"
+    "chat:sabi": "node apps/terminal/chat.js sbaitsoNaija",
+    "npc-server": "node packages/npc-kit/server/server.js"
   },
   "engines": {
     "node": ">=18"
