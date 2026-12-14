@@ -1,10 +1,22 @@
 {
   "name": "@elderbots/brains",
   "version": "0.1.0",
-  "description": "Editable rule scripts for Elderbots: the original 1966 ELIZA DOCTOR script and Naija ELIZA (Mama Eliza).",
+  "description": "Editable brains for Elderbots: ELIZA (the 1966 DOCTOR script and Mama Eliza) and PARRY (the original data with English and Naija replies).",
   "type": "module",
   "main": "index.js",
-  "exports": { ".": "./index.js", "./scripts/*": "./scripts/*" },
-  "files": ["index.js", "brains.json", "scripts"],
+  "exports": {
+    ".": "./index.js",
+    "./open.js": "./open.js",
+    "./parry-brains.js": "./parry-brains.js",
+    "./scripts/*": "./scripts/*"
+  },
+  "files": [
+    "index.js",
+    "open.js",
+    "parry-brains.js",
+    "parry-data.js",
+    "brains.json",
+    "scripts"
+  ],
   "license": "UNLICENSED"
 }

@@ -18,6 +18,9 @@ export function render() {
     out += `export const ${b.id} = ${JSON.stringify({ ...meta, file, script: text }, null, 2)};\n\n`;
     names.push(b.id);
   }
+  // Brains for the other engines are plain modules, re-exported here.
+  out += `import { parryEn, parryNaija } from './parry-brains.js';\nexport { parryEn, parryNaija };\n\n`;
+  names.push('parryEn', 'parryNaija');
   out += `export const brains = { ${names.join(', ')} };\nexport default brains;\n`;
   return out;
 }

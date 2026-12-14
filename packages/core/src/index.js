@@ -3,3 +3,4 @@ export { parseScript, NONE } from './script.js';
 export { Eliza, createBot, match, reassemble, NOMATCH_1966, normalizeInput } from './engine.js';
 export { hash, hashWord, lastChunkAsBcd } from './hash.js';
 export { formatText } from './format.js';
+export { Parry, createParry, parseParryData, parseReplies } from './parry.js';

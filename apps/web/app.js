@@ -1,5 +1,4 @@
-import { Eliza } from '../../packages/core/src/index.js';
-import { brains } from '../../packages/brains/index.js';
+import { openBot, brains } from '../../packages/brains/open.js';
 
 const $ = (id) => document.getElementById(id);
 let bot;
@@ -15,11 +14,12 @@ function add(who, text, cls) {
 
 function start() {
   const b = brains[$('brain').value];
-  bot = new Eliza(b.script, b.options);
-  label = b.id === 'elizaEn' ? 'ELIZA' : 'Mama Eliza';
+  bot = openBot(b.id);
+  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere' }[b.id] || b.name;
   $('about').textContent = `${b.year}, ${b.language}. ${b.character}.`;
   $('log').textContent = '';
-  add(label, bot.greeting(), 'bot');
+  const hello = bot.greeting();
+  if (hello) add(label, hello, 'bot');
   $('say').focus();
 }
 

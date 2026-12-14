@@ -10,7 +10,7 @@ test('index.js is up to date with the .eliza scripts (run npm run build:brains)'
 });
 
 test('every brain parses', () => {
-  for (const b of Object.values(brains)) assert.ok(parseScript(b.script).rules.size > 10, b.name);
+  for (const b of Object.values(brains).filter((x) => x.engine === 'eliza')) assert.ok(parseScript(b.script).rules.size > 10, b.name);
 });
 
 const NAIJA = [

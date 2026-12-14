@@ -1,27 +1,40 @@
 #!/usr/bin/env node
 // Chat with an Elderbots brain in the terminal.
-//   node apps/terminal/chat.js naija      Mama Eliza, Pidgin and Nigerian English
-//   node apps/terminal/chat.js en         the original 1966 DOCTOR script
-//   add --teletype to print slowly, like the 1966 Teletype
-// Commands: /trace shows how the last reply was made, /reset forgets, /quit leaves.
+//   node apps/terminal/chat.js elizaNaija    Mama Eliza, Pidgin and Nigerian English
+//   node apps/terminal/chat.js elizaEn       the original 1966 DOCTOR script
+//   node apps/terminal/chat.js parryEn       PARRY, Colby's paranoid patient
+//   node apps/terminal/chat.js parryNaija    Pere, the Naija PARRY
+//   (the short names naija and en still work for ELIZA)
+//   add --teletype to print slowly, like a 1960s Teletype
+// Commands: /trace shows how the last reply was made, /mood shows PARRY's
+// fear, anger, mistrust and hurt, /reset forgets, /quit leaves.
 import readline from 'node:readline';
-import { Eliza } from '../../packages/core/src/index.js';
-import { elizaEn, elizaNaija } from '../../packages/brains/index.js';
+import { openBot, brains } from '../../packages/brains/open.js';
 
 const args = process.argv.slice(2);
-const brain = args.includes('en') ? elizaEn : elizaNaija;
+const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija' };
+const id = args.map((a) => short[a] || a).find((a) => brains[a]) || 'elizaNaija';
+const brain = brains[id];
 const teletype = args.includes('--teletype');
-const bot = new Eliza(brain.script, brain.options);
-const who = brain === elizaEn ? 'ELIZA' : 'MAMA ELIZA';
+const bot = openBot(id);
+const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE' }[id] || brain.name.toUpperCase();
 
 async function say(text) {
+  if (!text) return;
   if (!teletype) { console.log(`${who}: ${text}`); return; }
   process.stdout.write(`${who}: `);
   for (const ch of text) {
     process.stdout.write(ch);
-    await new Promise((r) => setTimeout(r, 35)); // about 10 characters a second felt slow; this is kinder
+    await new Promise((r) => setTimeout(r, 35));
   }
   process.stdout.write('\n');
+}
+
+function trace() {
+  const t = bot.lastTrace;
+  if (!t) return '  (nothing yet)';
+  if (Array.isArray(t)) return t.map((x) => '  ' + x).join('\n');
+  return Object.entries(t).map(([k, v]) => `  ${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('\n');
 }
 
 console.log(`Elderbots: ${brain.name} (${brain.year}). Type /quit to leave.\n`);
@@ -32,7 +45,8 @@ for await (const line of rl) {
   const text = line.trim();
   if (text === '/quit' || text === '/exit') break;
   if (text === '/reset') { bot.reset(); await say(bot.greeting()); }
-  else if (text === '/trace') console.log(bot.lastTrace.map((t) => '  ' + t).join('\n'));
+  else if (text === '/trace') console.log(trace());
+  else if (text === '/mood') console.log(bot.mood ? `  ${JSON.stringify(bot.mood)}` : '  This bot has no moods.');
   else if (text) await say(bot.respond(text));
   rl.prompt();
 }

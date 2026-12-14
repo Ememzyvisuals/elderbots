@@ -8,7 +8,8 @@
     "file": "eliza-en-doctor-1966.eliza",
     "options": {
       "format": "teletype"
-    }
+    },
+    "engine": "eliza"
   },
   {
     "id": "elizaNaija",
@@ -68,6 +69,7 @@
         "PLACE",
         "LAGOSPLACE"
       ]
-    }
+    },
+    "engine": "eliza"
   }
 ]
