@@ -71,5 +71,80 @@
       ]
     },
     "engine": "eliza"
+  },
+  {
+    "id": "sbaitsoEn",
+    "name": "Dr. Sbaitso (style)",
+    "year": 1991,
+    "language": "English",
+    "character": "A Sound Blaster doctor on a blue DOS screen: asks your name, answers in capitals and reads every line aloud",
+    "file": "sbaitso-en-1991.eliza",
+    "options": {
+      "format": "teletype"
+    },
+    "engine": "sbaitso"
+  },
+  {
+    "id": "sbaitsoNaija",
+    "name": "Naija Dr. Sbaitso (Dokita Sabi)",
+    "year": 1991,
+    "language": "Nigerian Pidgin",
+    "character": "Dokita Sabi, a Computer Village sound card doctor who talks Pidgin in capitals and knows NEPA, JAMB, japa and sapa",
+    "file": "sbaitso-naija-dokita-sabi.eliza",
+    "options": {
+      "format": "teletype",
+      "welcome": "HOW FAR {NAME}, NA ME BE DOKITA SABI. I DEY HERE TO HELP YOU. TALK WETIN DEY YOUR MIND, NOBODY GO HEAR AM. AS YOU COMOT, I GO WIPE MY MEMORY. SO, TELL ME YOUR WAHALA.",
+      "anonymous": "MY PERSON",
+      "help": "TALK TO ME ANYHOW YOU LIKE, PIDGIN OR ENGLISH. TYPE SAY AND SOME WORDS MAKE I TALK AM OUT. TYPE QUIT IF YOU WAN COMOT.",
+      "quit": "ODABO {NAME}. ANY TIME WAHALA COME, COME BACK.",
+      "quitWords": [
+        "QUIT",
+        "BYE",
+        "GOODBYE",
+        "EXIT",
+        "ODABO",
+        "I DON GO",
+        "MAKE I GO"
+      ],
+      "empty": [
+        "TALK SOMETHING NOW.",
+        "I DEY WAIT.",
+        "{NAME}, YOU STILL DEY THERE?",
+        "OYA TALK."
+      ],
+      "repeat": [
+        "YOU DON TALK THAT ONE BEFORE.",
+        "ABEG NO DEY REPEAT YOURSELF.",
+        "I HEAR YOU THE FIRST TIME.",
+        "SAME THING AGAIN?"
+      ],
+      "swears": [
+        "MUMU",
+        "OLODO",
+        "WERE",
+        "ODE",
+        "YEYE",
+        "OLOSHI",
+        "AGBEROS",
+        "GOAT",
+        "FOOL",
+        "IDIOT",
+        "STUPID",
+        "DAMN",
+        "SHIT",
+        "FUCK",
+        "SHUT UP",
+        "YOUR PAPA",
+        "YOUR MAMA"
+      ],
+      "swearReplies": [
+        "HOLD YOUR MOUTH O.",
+        "NO INSULT ME, I NO BE YOUR MATE.",
+        "AS YOU DEY INSULT ME, NA ME GO SUFFER AM?"
+      ],
+      "parity": "PARITY ERROR. NEPA DON TAKE MY HEAD. SYSTEM DEY RESTART...",
+      "sayEmpty": "SAY WETIN?"
+    },
+    "engine": "sbaitso"
   }
 ]

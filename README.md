@@ -13,9 +13,8 @@ Each bot comes in two layers:
 | PARRY | 1972 | The original 1975 input data and mood model | Pere, a store clerk from Ikeja |
 | Racter | 1984 | The MS-DOS data files, run on a rebuilt INRAC machine | Akpos, a Naija raconteur |
 | A.L.I.C.E. | 1995 | The 2011 ALICE AIML set, all 99,515 categories | Ada, a Lagos girl who speaks Pidgin |
+| Dr. Sbaitso | 1991 | A recreation of the Sound Blaster doctor: name first, capitals, speech, SAY, PARITY ERROR (the original is not public) | Dokita Sabi, a Computer Village sound card doctor |
 | Jabber | 1997 | A learning bot in the style of Jabberwacky (the original is not public) | Amebo, the gossip of the street |
-
- a Jabberwacky-style bot and a Dr. Sbaitso-style bot are being added.
 
 ## Try it
 
@@ -27,6 +26,8 @@ npm run chat:en     # the original 1966 ELIZA (DOCTOR)
 npm run chat:parry  # PARRY (1972)
 npm run chat:pere   # Pere, the Naija PARRY
 npm run chat:racter # Racter (1984)
+npm run chat:sbaitso # Dr. Sbaitso style (1991)
+npm run chat:sabi   # Dokita Sabi, the Naija Dr. Sbaitso
 npm run chat:akpos  # Akpos, the Naija Racter
 npm run chat:alice  # A.L.I.C.E. (1995)
 npm run chat:ada    # Ada, the Naija A.L.I.C.E.
@@ -141,6 +142,10 @@ A.L.I.C.E. was started by Richard Wallace in 1995 and runs on AIML, a pattern la
 
 Ada is the Naija layer. It loads the whole ALICE set first and puts about 460 new categories on top. Some turn Pidgin into English so ALICE's own answers still work ("Wetin be your name?" goes to WHAT IS YOUR NAME), and some answer as a Lagos girl would: greetings in Pidgin, Yoruba, Igbo and Hausa, jollof, NEPA, danfo, Fela and Wizkid, sapa, proverbs. Her own facts (born in Yaba, likes jollof) are bot properties in `packages/brains/alice-brains.js`, and her categories are in `packages/brains/scripts/naija-alice`.
 
+### Dr. Sbaitso and Dokita Sabi
+
+Dr. Sbaitso came free with Creative Labs' Sound Blaster card in 1991. Inside it was an ELIZA-family program; what people remember is the session around it. It asked your name, greeted you with a long speech, answered in capital letters on a blue DOS screen and read every line aloud through the card. SAY made it speak your words, and swearing at it a few times caused a PARITY ERROR and a restart. Its program and its lines were never published, so `packages/core/src/sbaitso.js` rebuilds that session on top of the ELIZA engine, with new scripts in the same format (`sbaitso-en-1991.eliza`, `sbaitso-naija-dokita-sabi.eliza`). `bot.lastSpoken` holds the line to read aloud; the web page speaks it with the browser's voice. Dokita Sabi does the same in Pidgin and knows NEPA, fuel queues, JAMB, ASUU, japa, sapa and danfo. Insult it with mumu or olodo three times and NEPA takes its head.
+
 ### Jabber and Amebo
 
 Jabberwacky (Rollo Carpenter, from 1988, on the web from 1997) has no rules about language. It keeps every conversation, and when you say something it finds a moment when it said something like that itself, then answers with what the person said back. Its code was never published, so Jabber is a new bot that works the same way, in `packages/core/src/jabber.js`. It starts from a small set of seed conversations (`packages/brains/scripts/jabber-en.txt`) and learns every answer people give it. Amebo starts from Pidgin chat (`jabber-naija.txt`) and does the same: whatever you tell Amebo, the next person may hear. `bot.export()` gives what a bot has learned and `bot.load(data)` gives it back; the web page keeps it in the browser.
@@ -155,6 +160,7 @@ Jabberwacky (Rollo Carpenter, from 1988, on the web from 1997) has no rules abou
 - William Chamberlain and Thomas Etter: Racter and INRAC (1983 to 1985).
 - Greg Kennedy: INRAC reverse engineering. fergusq: the copy of the Racter data files.
 - Rollo Carpenter: Jabberwacky, the idea Jabber and Amebo follow.
+- Creative Labs: Dr. Sbaitso (1991), the session Dr. Sbaitso and Dokita Sabi recreate.
 - Richard Wallace and the ALICE A.I. Foundation: A.L.I.C.E. and AIML (1995 to 2011).
 - Mark Kantrowitz: the CMU Artificial Intelligence Repository that kept the PARRY source.
 

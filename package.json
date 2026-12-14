@@ -24,7 +24,9 @@
     "chat:akpos": "node apps/terminal/chat.js racterNaija",
     "build:jabber": "node tools/build-jabber.mjs",
     "chat:jabber": "node apps/terminal/chat.js jabberEn",
-    "chat:amebo": "node apps/terminal/chat.js jabberNaija"
+    "chat:amebo": "node apps/terminal/chat.js jabberNaija",
+    "chat:sbaitso": "node apps/terminal/chat.js sbaitsoEn",
+    "chat:sabi": "node apps/terminal/chat.js sbaitsoNaija"
   },
   "engines": {
     "node": ">=18"

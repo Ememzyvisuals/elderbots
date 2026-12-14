@@ -4,6 +4,7 @@
 //   node apps/terminal/chat.js elizaEn       the original 1966 DOCTOR script
 //   node apps/terminal/chat.js parryEn       PARRY, Colby's paranoid patient
 //   node apps/terminal/chat.js parryNaija    Pere, the Naija PARRY
+//   node apps/terminal/chat.js sbaitso       Dr. Sbaitso style, 1991 (sabi for Dokita Sabi)
 //   (the short names naija and en still work for ELIZA)
 //   add --teletype to print slowly, like a 1960s Teletype
 // Commands: /trace shows how the last reply was made, /mood shows PARRY's
@@ -12,12 +13,12 @@ import readline from 'node:readline';
 import { loadBot, brains } from '../../packages/brains/open.js';
 
 const args = process.argv.slice(2);
-const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija', alice: 'aliceEn', ada: 'aliceNaija', racter: 'racterEn', akpos: 'racterNaija' };
+const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija', alice: 'aliceEn', ada: 'aliceNaija', racter: 'racterEn', akpos: 'racterNaija', jabber: 'jabberEn', amebo: 'jabberNaija', sbaitso: 'sbaitsoEn', sabi: 'sbaitsoNaija' };
 const id = args.map((a) => short[a] || a).find((a) => brains[a]) || 'elizaNaija';
 const brain = brains[id];
 const teletype = args.includes('--teletype');
 const bot = await loadBot(id);
-const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE', aliceEn: 'ALICE', aliceNaija: 'ADA', racterEn: 'RACTER', racterNaija: 'AKPOS' }[id] || brain.name.toUpperCase();
+const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE', aliceEn: 'ALICE', aliceNaija: 'ADA', racterEn: 'RACTER', racterNaija: 'AKPOS', jabberEn: 'JABBER', jabberNaija: 'AMEBO', sbaitsoEn: 'DR. SBAITSO', sbaitsoNaija: 'DOKITA SABI' }[id] || brain.name.toUpperCase();
 
 async function say(text) {
   if (!text) return;

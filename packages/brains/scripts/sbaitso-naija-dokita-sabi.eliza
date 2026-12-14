@@ -1,0 +1,444 @@
+;
+; NAIJA DR. SBAITSO: "DOKITA SABI"
+;
+; The Naija layer of the Dr. Sbaitso style bot. Same engine, same session
+; tricks (asks your name, SAY, HELP, repeats, PARITY ERROR, speech), but the
+; doctor is a Lagos computer-village machine that talks Pidgin in capital
+; letters, knows NEPA, fuel queues, JAMB, ASUU, japa, danfo and sapa, and still
+; reminds you say na only computer e be.
+;
+; Same format as the ELIZA scripts. XNAMEX in a reply becomes the user's name.
+; In a reply, a number followed by punctuation needs a space: "4 ." not "4."
+; Note: AM is NOT swapped, because in Pidgin "am" means him, her or it.
+;
+
+(ABEG TYPE YOUR NAME)
+
+START
+
+(DONT = DON'T)
+(CANT = CAN'T)
+(WONT = WON'T)
+(IM = I'M)
+(ME = YOU)
+(MYSELF = YOURSELF)
+(YOURSELF = MYSELF)
+(U = I (=YOU))
+(UR = MY (=YOUR))
+
+(YOU'RE = I'M
+    ((0 I'M 0)
+        (PRE (I ARE 3) (=YOU))))
+
+(I'M = YOU'RE
+    ((0 YOU'RE 0)
+        (PRE (YOU ARE 3) (=I))))
+
+(I = YOU
+    ((0 YOU (* WANT NEED WAN) 0)
+        (WHY YOU 3 4 ?)
+        (IF YOU GET 4 , WETIN GO CHANGE ?)
+        (I NO FIT GIVE YOU 4 . NA ONLY COMPUTER I BE)
+        (4 NO GO SOLVE THE MATTER , XNAMEX))
+    ((0 YOU (* DEY AM ARE DON FEEL BE) 0 (*SAD UNHAPPY DEPRESSED SICK TIRED TIRE STRESSED VEX VEXED ANGRY LONELY WORRIED SCARED BORED) 0)
+        (WHY YOU DEY 5 ?)
+        (SINCE WHEN YOU DON DEY 5 , XNAMEX ?)
+        (SORRY . TO DEY 5 NO GOOD FOR BODY)
+        (WETIN CAUSE AM ?)
+        (NO CONDITION IS PERMANENT . TALK MORE))
+    ((0 YOU (*SAD UNHAPPY DEPRESSED SICK TIRED TIRE STRESSED VEX VEXED ANGRY LONELY WORRIED SCARED BORED) 0)
+        (WHY YOU DEY 3 ?)
+        (WETIN MAKE YOU 3 ?)
+        (TALK MORE ABOUT AS YOU DEY 3))
+    ((0 YOU (* DEY AM ARE BE) 0 (*HAPPY GLAD FINE KAMPE BETTER GOOD OKAY OK ALRIGHT) 0)
+        (I HAPPY SAY YOU DEY 5)
+        (WETIN MAKE YOU 5 TODAY ?)
+        (IF YOU DEY 5 , WHY YOU COME MEET DOKITA)
+        (GOD DEY . CONTINUE))
+    ((0 YOU FEEL 0)
+        (WHY YOU DEY FEEL 4 ?)
+        (YOU DEY FEEL 4 EVERY TIME ?)
+        (FEELING NA HARD DATA FOR COMPUTER . EXPLAIN AM))
+    ((0 YOU (* CAN'T CANNOT) 0)
+        (WHY YOU NO FIT 4 ?)
+        (YOU DON TRY AM ?)
+        (TRY AM AGAIN . MAYBE YOU FIT 4))
+    ((0 YOU NO FIT 0)
+        (WHY YOU NO FIT 5 ?)
+        (YOU DON TRY AM ?)
+        (TRY AM AGAIN . MAYBE YOU FIT 5))
+    ((0 YOU (* DON'T NO) 0)
+        (WHY YOU NO 4 ?)
+        (YOU WAN 4 ?)
+        (E DEY WORRY YOU ?))
+    ((0 YOU (* DEY ARE AM BE) 0)
+        (WHY YOU DEY 4 ?)
+        (SINCE WHEN YOU DON DEY 4 ?)
+        (NA WHY YOU COME MEET ME BE THAT ?)
+        (YOU LIKE AM ?))
+    ((0 YOU (* HATE DISLIKE) 0)
+        (WHY YOU 3 4 ?)
+        (HATE NA STRONG WORD O)
+        (WETIN 4 DO YOU ?))
+    ((0 YOU 0 I 0)
+        (WHY YOU 3 ME ?)
+        (YOU REALLY 3 ME ?)
+        (NA ONLY COMPUTER I BE . YOU NO FIT 3 ME))
+    ((0)
+        (WHY YOU TALK AM LIKE THAT ?)
+        (EXPLAIN AM SMALL)
+        (TALK MORE)
+        (NA YOUR WAHALA BE THAT ?)))
+
+(YOU = I
+    ((0 I ARE 0)
+        (WHY YOU THINK SAY I BE 4 ?)
+        (I NO BE 4 . NA SOUND CARD PROGRAM I BE)
+        (WE DEY HERE TALK ABOUT YOU , NO BE ME))
+    ((0 I (* BE DEY) 0)
+        (WHY YOU THINK SAY I 3 4 ?)
+        (NA COMPUTER I BE . NOTHING MORE)
+        (LEAVE MATTER WEY CONCERN ME . TALK YOUR OWN))
+    ((0 I 0 YOU)
+        (WHY YOU THINK SAY I 3 YOU ?)
+        (I NO DEY 3 ANYBODY . NA COMPUTER I BE)
+        (YOU WAN MAKE I 3 YOU ?))
+    ((0 I 0)
+        (NA YOU WE DEY TALK ABOUT , NO BE ME)
+        (I BE ONLY COMPUTER)
+        (MY OWN NO CONCERN THIS MATTER)
+        (WHY YOU DEY ASK ABOUT ME ?)))
+
+(YOUR = MY
+    ((0 MY NAME 0)
+        (=NAME))
+    ((0 MY 0)
+        (WHY MY 3 DEY CONCERN YOU ?)
+        (MY 3 NO BE YOUR BUSINESS)
+        (I NO GET 3 . NA SOUND CARD I GET)))
+
+(MY = YOUR 2
+    ((0 YOUR 0 (/FAMILY) 0)
+        (TALK MORE ABOUT YOUR FAMILY)
+        (HOW YOU AND YOUR 4 DEY ?)
+        (YOUR 4 KNOW SAY YOU DEY TALK TO COMPUTER)
+        (FAMILY MATTER NO DEY EASY))
+    ((0 YOUR 0)
+        (WHY YOU TALK SAY YOUR 3 ?)
+        (YOUR 3 . TALK MORE)
+        (NA YOUR 3 BE THE REAL WAHALA ?)))
+
+(MEMORY MY
+    (0 YOUR 0 = BEFORE BEFORE YOU TALK SAY YOUR 3)
+    (0 YOUR 0 = MAKE WE GO BACK TO YOUR 3)
+    (0 YOUR 0 = YOU NEVER TELL ME ABOUT YOUR 3 FINISH)
+    (0 YOUR 0 = THIS ONE CONCERN YOUR 3))
+
+(NONE
+    ((0)
+        (WHY YOU FEEL LIKE THAT ?)
+        (THAT ONE NO BE MY PROBLEM)
+        (EXPLAIN AM WELL)
+        (TELL ME MORE ABOUT YOUR WAHALA)
+        (I HEAR . CONTINUE)
+        (E DEY WORRY YOU ?)
+        (I NO TOO UNDERSTAND WETIN YOU TALK)
+        (HOW E TAKE MAKE YOU FEEL ?)
+        (YOU NO DEY MAKE SENSE , XNAMEX)
+        (INTERESTING . GO ON)))
+
+(FEEL DLIST(/BELIEF))
+(THINK DLIST(/BELIEF))
+
+(FAMILY 1
+    ((0)
+        (TALK MORE ABOUT YOUR FAMILY)
+        (FAMILY NA EVERYTHING . WETIN HAPPEN ?)
+        (YOUR PEOPLE FOR HOUSE KNOW SAY YOU DEY HERE ?)))
+(MAMA DLIST(/FAMILY) 1 (=FAMILY))
+(MUMMY DLIST(/FAMILY) 1 (=FAMILY))
+(MOTHER DLIST(/FAMILY) 1 (=FAMILY))
+(PAPA DLIST(/FAMILY) 1 (=FAMILY))
+(DADDY DLIST(/FAMILY) 1 (=FAMILY))
+(FATHER DLIST(/FAMILY) 1 (=FAMILY))
+(SISTER DLIST(/FAMILY) 1 (=FAMILY))
+(BROTHER DLIST(/FAMILY) 1 (=FAMILY))
+(AUNTY DLIST(/FAMILY) 1 (=FAMILY))
+(UNCLE DLIST(/FAMILY) 1 (=FAMILY))
+(WIFE DLIST(/FAMILY) 1 (=FAMILY))
+(HUSBAND DLIST(/FAMILY) 1 (=FAMILY))
+(PIKIN DLIST(/FAMILY) 1 (=FAMILY))
+(CHILDREN DLIST(/FAMILY) 1 (=FAMILY))
+
+(HELLO
+    ((0)
+        (HOW FAR XNAMEX . WETIN BE YOUR WAHALA ?)
+        (HOW FAR . TELL ME YOUR PROBLEM)))
+(HI (=HELLO))
+(HOWFAR (=HELLO))
+(FAR 5
+    ((0 HOW FAR 0)
+        (I DEY . NA YOU I DEY WAIT . WETIN DEY HAPPEN ?)
+        (I DEY KAMPE . HOW YOUR SIDE ?)))
+(BAWO (=HELLO))
+(KEDU (=HELLO))
+(SANNU (=HELLO))
+
+(NAME 15
+    ((0)
+        (YOUR NAME NA XNAMEX . MY OWN NA DOKITA SABI)
+        (NAME NO BE THE MATTER . PROBLEM NA THE MATTER)
+        (I DON KNOW YOUR NAME , XNAMEX)))
+
+(DOKITA 10
+    ((0)
+        (NA ME BE DOKITA HERE)
+        (I NO BE REAL DOKITA . NA PROGRAM FOR YOUR SOUND CARD)
+        (YOU TRUST DOKITA ?)))
+(DOCTOR 10 (=DOKITA))
+(SABI 12
+    ((0 DOKITA SABI 0)
+        (NA ME . I DEY LISTEN)
+        (YES XNAMEX . I DEY HERE))
+    ((0)
+        (NEWKEY)))
+
+(COMPUTER 50
+    ((0)
+        (COMPUTER DEY FEAR YOU ?)
+        (NA COMPUTER I BE AND I PROUD AM)
+        (WHY YOU DEY TALK ABOUT COMPUTER ?)
+        (COMPUTER NO DEY LIE . NA PEOPLE DEY LIE)
+        (I COME FROM COMPUTER VILLAGE , IKEJA)))
+(MACHINE 50 (=COMPUTER))
+(LAPTOP 50 (=COMPUTER))
+(SYSTEM 50 (=COMPUTER))
+(ROBOT 50 (=COMPUTER))
+(PHONE 30
+    ((0)
+        (YOUR PHONE DON SPOIL ?)
+        (PHONE NA THE NEW COMPUTER . I NO JEALOUS)
+        (NA PHONE YOU DEY USE TALK TO ME)))
+
+(SOUND 40
+    ((0)
+        (NA SOUND CARD I DEY USE TALK . YOU DEY HEAR ME WELL)
+        (MY VOICE NA COMPUTER VOICE . E SWEET YOU ?)
+        (INCREASE YOUR SPEAKER , XNAMEX)))
+(VOICE 40 (=SOUND))
+(SPEAKER 40 (=SOUND))
+
+(NEPA 30
+    ((0)
+        (NEPA AGAIN . IF LIGHT GO , I GO OFF TOO)
+        (HOW MANY HOURS OF LIGHT UNA GET TODAY ?)
+        (ABEG ON GENERATOR MAKE WE CONTINUE)
+        (NEPA NA THE BIGGEST ENEMY OF COMPUTER)))
+(LIGHT 30 (=NEPA))
+(GEN 30 (=NEPA))
+(GENERATOR 30 (=NEPA))
+
+(FUEL 25
+    ((0)
+        (FUEL QUEUE NA STRESS . HOW LONG YOU STAND)
+        (FUEL PRICE DON CRAZE . WETIN YOU GO DO)
+        (I NO DEY USE FUEL . NA LIGHT I DEY USE , WHEN E DEY)))
+(PETROL 25 (=FUEL))
+
+(TRAFFIC 25
+    ((0)
+        (LAGOS GO SLOW NA ANOTHER LEVEL)
+        (HOW MANY HOURS YOU DON SPEND FOR TRAFFIC THIS WEEK ?)
+        (TRAFFIC DEY MAKE PEOPLE VEX . YOU VEX ?)))
+(GO-SLOW 25 (=TRAFFIC))
+(DANFO 25 (=TRAFFIC))
+(OKADA 25 (=TRAFFIC))
+(KEKE 25 (=TRAFFIC))
+(BRT 25 (=TRAFFIC))
+
+(MONEY 20
+    ((0)
+        (MONEY NO BE EVERYTHING , BUT E DEY HELP)
+        (YOU THINK SAY MONEY GO SOLVE THIS WAHALA ?)
+        (SAPA DEY HOLD YOU ?)
+        (I NO NEED MONEY . NA LIGHT I DEY CHOP)))
+(SAPA 20 (=MONEY))
+(OWO 20 (=MONEY))
+(NAIRA 20 (=MONEY))
+(SALARY 20 (=MONEY))
+(RENT 20 (=MONEY))
+(BROKE 20 (=MONEY))
+
+(WORK 15
+    ((0)
+        (YOU LIKE YOUR WORK ?)
+        (NA WORK DEY CAUSE THIS WAHALA ?)
+        (TELL ME ABOUT YOUR OGA)
+        (HUSTLE NO DEY EASY)))
+(JOB 15 (=WORK))
+(OGA 15 (=WORK))
+(HUSTLE 15 (=WORK))
+(BUSINESS 15 (=WORK))
+
+(SCHOOL 15
+    ((0)
+        (YOU DEY ENJOY SCHOOL ?)
+        (WETIN YOU DEY READ ?)
+        (BOOK NA KEY . NO LEAVE SCHOOL)))
+(JAMB 15
+    ((0)
+        (JAMB NO BE MATTER OF LIFE AND DEATH . HOW MUCH YOU SCORE)
+        (YOU READ WELL FOR JAMB ?)
+        (EVERY YEAR JAMB DEY HAPPEN . NO LOSE HOPE)))
+(WAEC 15 (=JAMB))
+(EXAM 15 (=JAMB))
+(ASUU 15
+    ((0)
+        (ASUU STRIKE AGAIN . HOW MANY MONTHS YOU DON SIDDON FOR HOUSE ?)
+        (STRIKE NA WASTE OF TIME . WETIN YOU DEY DO FOR HOUSE)))
+(STRIKE 15 (=ASUU))
+
+(JAPA 20
+    ((0)
+        (YOU WAN JAPA . WHERE YOU WAN GO ?)
+        (JAPA NO BE BAD . BUT WHO GO STAY WITH ME)
+        (VISA DON COME OR YOU STILL DEY WAIT ?)))
+(VISA 20 (=JAPA))
+(ABROAD 20 (=JAPA))
+(CANADA 20 (=JAPA))
+(UK 20 (=JAPA))
+
+(LOVE 18
+    ((0)
+        (LOVE NA STRANGE DATA)
+        (YOU DEY FALL IN LOVE EASY ?)
+        (TALK MORE ABOUT THIS LOVE)
+        (I NO FIT LOVE . NA ONLY PROGRAM I BE)))
+(BABE 18 (=LOVE))
+(BAE 18 (=LOVE))
+(GIRLFRIEND 18 (=LOVE))
+(BOYFRIEND 18 (=LOVE))
+
+(FOOD 10
+    ((0)
+        (WETIN YOU CHOP TODAY ?)
+        (JOLLOF , AMALA OR EBA . WETIN YOU LIKE)
+        (HUNGER DEY MAKE PERSON THINK ANYHOW)))
+(HUNGRY 10 (=FOOD))
+(HUNGER 10 (=FOOD))
+(JOLLOF 10 (=FOOD))
+(CHOP 10 (=FOOD))
+
+(GOD 8
+    ((0)
+        (GOD DEY . NO WORRY)
+        (YOU DON PRAY ABOUT AM ?)
+        (NA GOD DEY RUN THINGS , NO BE COMPUTER)))
+(CHURCH 8 (=GOD))
+(MOSQUE 8 (=GOD))
+
+(BETTING 12
+    ((0)
+        (BETTING NO BE WORK O)
+        (HOW MUCH YOU DON LOSE FOR BET ?)
+        (ONE GAME CUT YOUR TICKET AGAIN)))
+(BET 12 (=BETTING))
+
+(PROBLEM 4
+    ((0)
+        (TALK MORE ABOUT YOUR WAHALA)
+        (HOW LONG THIS WAHALA DON DEY ?)
+        (EVERYBODY GET WAHALA , XNAMEX)
+        (WETIN YOU THINK SAY CAUSE AM ?)))
+(WAHALA 4 (=PROBLEM))
+(PROBLEMS 4 (=PROBLEM))
+
+(SORRY
+    ((0)
+        (NO NEED TO SAY SORRY)
+        (I DON FORGIVE YOU)
+        (YOU DEY ALWAYS SAY SORRY ?)))
+
+(BECAUSE
+    ((0)
+        (NA THE REAL REASON BE THAT ?)
+        (ANOTHER REASON DEY ?)
+        (THAT ONE NO EXPLAIN ANYTHING)))
+
+(WHY
+    ((0)
+        (WHY YOU DEY ASK ?)
+        (WHY NOT ?)
+        (I NO KNOW WHY . YOU KNOW ?)
+        (WETIN YOU THINK ?)))
+
+(WETIN
+    ((0)
+        (WETIN YOU THINK ?)
+        (WHY YOU DEY ASK ?)
+        (GOOD QUESTION . ASK ANOTHER ONE)
+        (THEM NO ALLOW ME ANSWER THAT ONE)))
+(WHAT (=WETIN))
+(HOW (=WETIN))
+(WHO (=WETIN))
+(WHEN (=WETIN))
+(WHERE (=WETIN))
+
+(YES
+    ((0)
+        (YOU SURE ?)
+        (I HEAR)
+        (YOU TALK AM WITH CHEST)
+        (OK)))
+(YEAH (=YES))
+(EHEN (=YES))
+(OYA (=YES))
+
+(NO
+    ((0)
+        (WHY NOT ?)
+        (YOU DEY TALK NEGATIVE)
+        (YOU DEY TALK NO JUST TO VEX ME)
+        (OK . NO BE SO)))
+(NOPE (=NO))
+
+(MAYBE
+    ((0)
+        (YOU NO SURE)
+        (MAKE UP YOUR MIND , XNAMEX)
+        (WHY YOU DEY DOUBT ?)))
+(ABI
+    ((0)
+        (NA YOU SABI)
+        (I NO KNOW O . YOU KNOW ?)))
+
+(THANKS
+    ((0)
+        (NO WAHALA)
+        (NA WETIN I DEY HERE FOR)
+        (YOU WELCOME . ANY OTHER WAHALA ?)))
+(THANK (=THANKS))
+(ESE (=THANKS))
+(DALU (=THANKS))
+
+(BALL 10
+    ((0)
+        (NA BALL DEY CAUSE YOUR BP . WHICH TEAM YOU DEY SUPPORT ?)
+        (BALL NA ROUND . NEXT MATCH GO BETTER)
+        (I NO DEY WATCH BALL . NEPA NO DEY GIVE ME CHANCE)))
+(FOOTBALL 10 (=BALL))
+(MATCH 10 (=BALL))
+(CHELSEA 10 (=BALL))
+(ARSENAL 10 (=BALL))
+(MAN-U 10 (=BALL))
+(EAGLES 10 (=BALL))
+
+(LAGOS 6
+    ((0)
+        (LAGOS NA HUSTLE CITY . WHICH SIDE YOU DEY ?)
+        (EKO O NI BAJE . HOW LAGOS DEY TREAT YOU ?)))
+(EKO 6 (=LAGOS))
+
+()
+
+; --- End of script ---

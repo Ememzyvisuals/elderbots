@@ -4,6 +4,15 @@ const $ = (id) => document.getElementById(id);
 let bot;
 let label;
 
+// Dr. Sbaitso read every reply aloud; bots with lastSpoken do the same here
+function speak(text) {
+  if (!text || !('speechSynthesis' in window) || !bot || bot.lastSpoken === undefined) return;
+  const u = new SpeechSynthesisUtterance(text.toLowerCase());
+  u.rate = 0.9; u.pitch = 0.6;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
 function add(who, text, cls) {
   const div = document.createElement('div');
   div.className = 'line ' + cls;
@@ -18,11 +27,11 @@ async function start() {
   bot = await loadBot(b.id);
   // the learning bots keep what they learned in this browser
   if (bot.load) { try { bot.load(JSON.parse(localStorage.getItem(`elderbots:${b.id}`) || 'null')); } catch {} }
-  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada', racterEn: 'Racter', racterNaija: 'Akpos', jabberEn: 'Jabber', jabberNaija: 'Amebo' }[b.id] || b.name;
+  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada', racterEn: 'Racter', racterNaija: 'Akpos', jabberEn: 'Jabber', jabberNaija: 'Amebo', sbaitsoEn: 'Dr. Sbaitso', sbaitsoNaija: 'Dokita Sabi' }[b.id] || b.name;
   $('about').textContent = `${b.year}, ${b.language}. ${b.character}.`;
   $('log').textContent = '';
   const hello = bot.greeting();
-  if (hello) add(label, hello, 'bot');
+  if (hello) { add(label, hello, 'bot'); speak(hello); }
   $('say').focus();
 }
 
@@ -41,7 +50,9 @@ $('form').onsubmit = (e) => {
   if (!text) return;
   $('say').value = '';
   add('You', text, 'you');
-  add(label, bot.respond(text), 'bot');
+  const reply = bot.respond(text);
+  add(label, reply, 'bot');
+  speak(bot.lastSpoken);
   if (bot.export) { try { localStorage.setItem(`elderbots:${$('brain').value}`, JSON.stringify(bot.export())); } catch {} }
 };
 start();
