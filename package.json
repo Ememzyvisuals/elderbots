@@ -27,7 +27,9 @@
     "chat:amebo": "node apps/terminal/chat.js jabberNaija",
     "chat:sbaitso": "node apps/terminal/chat.js sbaitsoEn",
     "chat:sabi": "node apps/terminal/chat.js sbaitsoNaija",
-    "npc-server": "node packages/npc-kit/server/server.js"
+    "npc-server": "node packages/npc-kit/server/server.js",
+    "museum": "node apps/web/serve.js",
+    "build:site": "node tools/build-site.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -34,9 +34,19 @@ npm run chat:ada    # Ada, the Naija A.L.I.C.E.
 npm run chat:jabber # Jabber, in the style of Jabberwacky
 npm run chat:amebo  # Amebo, the Naija learning bot
 npm run web         # web page at http://localhost:8080/apps/web/
+npm run museum      # then open http://localhost:8080/apps/museum/ (3D museum) or /apps/museum/chat.html (Modern chat)
 npm run npc-server  # NPC server for Godot, Unity and other engines (port 7701)
 npm test
 ```
+
+## The website: 3D museum and Modern chat
+
+`apps/museum` is the Elderbots website. It has two ways in:
+
+- **The museum** (`index.html`): pick an era and chat on the machine people used then. 1966 ELIZA prints on a Teletype Model 33, 1972 PARRY answers on a green-screen terminal, 1991 Dr. Sbaitso talks on a DOS PC, and 1995 A.L.I.C.E. chats in a Windows 95 window. Each machine is a 3D model refined in Blender, with era fonts on its screen or paper. Switch between Original and Naija at the top right.
+- **Modern chat** (`chat.html`): the same bots in a modern chat window, with a side menu, a model picker for all twelve bots, dictation where the browser has it, and replies read aloud. Works on phones and desktops.
+
+`npm run build:site` builds a static copy into `dist/`. `vercel.json` is set up so Vercel can build and serve it.
 
 In the terminal chat, add `--teletype` to print slowly like the 1966 Teletype, type `/trace` to see how the last reply was made, `/mood` to see PARRY's fear, anger, mistrust and hurt, and `/quit` to leave.
 
@@ -110,14 +120,14 @@ console.log(ada.respond('Wetin be your name?'));
 | `packages/core` | The engine. Tiny, no dependencies. |
 | `packages/brains` | Brains: ELIZA scripts, PARRY reply files and settings. See its README to edit or extend them. |
 | `packages/npc-kit` | Game NPCs: JS and three.js helpers, a local server for Godot, Unity and other engines, engine scripts and a three.js demo. |
-| `packages/museum` | Coming later: a 3D museum where you pick an era and a machine. |
 | `apps/terminal` | Terminal chat. |
 | `apps/web` | Plain web chat page. |
+| `apps/museum` | The website: the 3D museum and Modern chat, with the machine models, fonts and a copy of three.js. |
 | `originals/eliza-1966` | Weizenbaum's original MAD-SLIP source code for reference. |
 | `originals/racter-1984` | Racter's MS-DOS data files (21 .RAC files, 1984 to 1985). |
 | `originals/alice-2011` | The ALICE AIML set from the ALICE A.I. Foundation (aiml-en-us-foundation-alice). |
 | `originals/parry-1972` | Colby's original PARRY source and data files (MLISP, Stanford), from the CMU AI Repository. |
-| `tools` | Build scripts that bundle the brains and the PARRY data. |
+| `tools` | Build scripts that bundle the brains and the PARRY data, and build the website. |
 
 ## How faithful is it
 

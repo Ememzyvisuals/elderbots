@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node tools/build-site.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "",
+  "cleanUrls": true
+}
