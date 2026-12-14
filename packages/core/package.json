@@ -1,0 +1,11 @@
+{
+  "name": "@elderbots/core",
+  "version": "0.1.0",
+  "description": "Tiny dependency-free engine for 1966-style rule-based chatbots, a faithful port of Weizenbaum's ELIZA algorithm.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src"],
+  "keywords": ["eliza", "chatbot", "rule-based", "npc", "retro", "pidgin", "nigeria"],
+  "license": "UNLICENSED"
+}

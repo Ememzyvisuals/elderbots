@@ -1,0 +1,16 @@
+{
+  "name": "elderbots",
+  "private": true,
+  "description": "Historic rule-based chatbots (ELIZA, PARRY, Dr. Sbaitso, A.L.I.C.E.) rebuilt in JavaScript, speaking Nigerian Pidgin and Nigerian English. No LLM.",
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "node --test \"packages/*/test/*.test.js\"",
+    "build:brains": "node tools/build-brains.mjs",
+    "chat": "node apps/terminal/chat.js naija",
+    "chat:en": "node apps/terminal/chat.js en",
+    "web": "node apps/web/serve.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

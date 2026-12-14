@@ -1,0 +1,10 @@
+{
+  "name": "@elderbots/brains",
+  "version": "0.1.0",
+  "description": "Editable rule scripts for Elderbots: the original 1966 ELIZA DOCTOR script and Naija ELIZA (Mama Eliza).",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js", "./scripts/*": "./scripts/*" },
+  "files": ["index.js", "brains.json", "scripts"],
+  "license": "UNLICENSED"
+}

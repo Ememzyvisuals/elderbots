@@ -1,0 +1,73 @@
+[
+  {
+    "id": "elizaEn",
+    "name": "ELIZA (DOCTOR)",
+    "year": 1966,
+    "language": "English",
+    "character": "Weizenbaum's Rogerian therapist, as printed in the January 1966 CACM appendix",
+    "file": "eliza-en-doctor-1966.eliza",
+    "options": {
+      "format": "teletype"
+    }
+  },
+  {
+    "id": "elizaNaija",
+    "name": "Naija ELIZA (Mama Eliza)",
+    "year": 1966,
+    "language": "Nigerian Pidgin and Nigerian English",
+    "character": "Mama Eliza, a warm, nosy Lagos market auntie who reflects your words back and drops proverbs",
+    "file": "eliza-naija-mama-eliza.eliza",
+    "options": {
+      "format": "sentence",
+      "nomatch": [
+        "Continue abeg.",
+        "Hmmm.",
+        "Go on, my pikin.",
+        "I see."
+      ],
+      "properNouns": [
+        "Mama Eliza",
+        "Eliza",
+        "Lagos",
+        "Eko",
+        "God",
+        "Naija",
+        "Nigeria",
+        "Canada",
+        "UK",
+        "America",
+        "London",
+        "Abuja",
+        "Balogun",
+        "Jesus",
+        "Allah",
+        "JAMB",
+        "WAEC",
+        "ASUU",
+        "NEPA",
+        "BRT",
+        "ChatGPT",
+        "AI",
+        "Super Eagles",
+        "Afrobeats",
+        "Fuji",
+        "Nollywood",
+        "Arsenal",
+        "Chelsea",
+        "Barca",
+        "Christmas",
+        "Sallah",
+        "Ramadan",
+        "Easter",
+        "December",
+        "Alhaji",
+        "Alhaja"
+      ],
+      "properTags": [
+        "PERSON",
+        "PLACE",
+        "LAGOSPLACE"
+      ]
+    }
+  }
+]

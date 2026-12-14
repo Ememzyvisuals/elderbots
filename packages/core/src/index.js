@@ -1,0 +1,5 @@
+// Elderbots core: a tiny, dependency-free engine for rule-based chatbots.
+export { parseScript, NONE } from './script.js';
+export { Eliza, createBot, match, reassemble, NOMATCH_1966, normalizeInput } from './engine.js';
+export { hash, hashWord, lastChunkAsBcd } from './hash.js';
+export { formatText } from './format.js';
