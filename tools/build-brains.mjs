@@ -19,8 +19,9 @@ export function render() {
     names.push(b.id);
   }
   // Brains for the other engines are plain modules, re-exported here.
-  out += `import { parryEn, parryNaija } from './parry-brains.js';\nexport { parryEn, parryNaija };\n\n`;
-  names.push('parryEn', 'parryNaija');
+  out += `import { parryEn, parryNaija } from './parry-brains.js';\nexport { parryEn, parryNaija };\n`;
+  out += `import { aliceEn, aliceNaija } from './alice-brains.js';\nexport { aliceEn, aliceNaija };\n\n`;
+  names.push('parryEn', 'parryNaija', 'aliceEn', 'aliceNaija');
   out += `export const brains = { ${names.join(', ')} };\nexport default brains;\n`;
   return out;
 }

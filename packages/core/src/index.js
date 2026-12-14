@@ -4,3 +4,4 @@ export { Eliza, createBot, match, reassemble, NOMATCH_1966, normalizeInput } fro
 export { hash, hashWord, lastChunkAsBcd } from './hash.js';
 export { formatText } from './format.js';
 export { Parry, createParry, parseParryData, parseReplies } from './parry.js';
+export { AimlBot, Graphmaster, parseXml, readAiml, createAimlBot, DEFAULT_SUBSTITUTIONS } from './aiml.js';

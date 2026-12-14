@@ -1,4 +1,4 @@
-import { openBot, brains } from '../../packages/brains/open.js';
+import { loadBot, brains } from '../../packages/brains/open.js';
 
 const $ = (id) => document.getElementById(id);
 let bot;
@@ -12,10 +12,11 @@ function add(who, text, cls) {
   $('log').scrollTop = $('log').scrollHeight;
 }
 
-function start() {
+async function start() {
   const b = brains[$('brain').value];
-  bot = openBot(b.id);
-  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere' }[b.id] || b.name;
+  $('about').textContent = 'Loading...';
+  bot = await loadBot(b.id);
+  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada' }[b.id] || b.name;
   $('about').textContent = `${b.year}, ${b.language}. ${b.character}.`;
   $('log').textContent = '';
   const hello = bot.greeting();

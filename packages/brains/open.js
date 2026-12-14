@@ -3,13 +3,31 @@
 //   const bot = openBot('parryNaija');  bot.respond('How far?')
 import { Eliza } from '../core/src/engine.js';
 import { Parry } from '../core/src/parry.js';
+import { AimlBot } from '../core/src/aiml.js';
 import { brains } from './index.js';
 
-export function openBot(idOrBrain, options = {}) {
+const pick = (idOrBrain) => {
   const b = typeof idOrBrain === 'string' ? brains[idOrBrain] : idOrBrain;
   if (!b) throw new Error(`No brain called ${idOrBrain}. Try one of: ${Object.keys(brains).join(', ')}`);
+  return b;
+};
+
+// Open a brain whose data is already in memory (ELIZA and PARRY brains).
+export function openBot(idOrBrain, options = {}) {
+  const b = pick(idOrBrain);
   if (b.engine === 'parry') return new Parry(b.load(options.version), options);
+  if (b.engine === 'aiml') throw new Error(`${b.name} loads its data from a file. Use: await loadBot('${b.id}')`);
   return new Eliza(b.script, { ...b.options, ...options });
+}
+
+// Open any brain, loading its data first if it needs to (A.L.I.C.E. is about 7 MB).
+export async function loadBot(idOrBrain, options = {}) {
+  const b = pick(idOrBrain);
+  if (b.engine === 'aiml') {
+    const { categories, options: base } = await b.load();
+    return new AimlBot(categories, { ...base, ...options });
+  }
+  return openBot(b, options);
 }
 
 export { brains };

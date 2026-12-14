@@ -9,15 +9,15 @@
 // Commands: /trace shows how the last reply was made, /mood shows PARRY's
 // fear, anger, mistrust and hurt, /reset forgets, /quit leaves.
 import readline from 'node:readline';
-import { openBot, brains } from '../../packages/brains/open.js';
+import { loadBot, brains } from '../../packages/brains/open.js';
 
 const args = process.argv.slice(2);
-const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija' };
+const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija', alice: 'aliceEn', ada: 'aliceNaija' };
 const id = args.map((a) => short[a] || a).find((a) => brains[a]) || 'elizaNaija';
 const brain = brains[id];
 const teletype = args.includes('--teletype');
-const bot = openBot(id);
-const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE' }[id] || brain.name.toUpperCase();
+const bot = await loadBot(id);
+const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE', aliceEn: 'ALICE', aliceNaija: 'ADA' }[id] || brain.name.toUpperCase();
 
 async function say(text) {
   if (!text) return;
@@ -38,13 +38,13 @@ function trace() {
 }
 
 console.log(`Elderbots: ${brain.name} (${brain.year}). Type /quit to leave.\n`);
-await say(bot.greeting());
+{ const g = bot.greeting(); if (g) await say(g); }
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: 'YOU: ' });
 rl.prompt();
 for await (const line of rl) {
   const text = line.trim();
   if (text === '/quit' || text === '/exit') break;
-  if (text === '/reset') { bot.reset(); await say(bot.greeting()); }
+  if (text === '/reset') { bot.reset(); { const g = bot.greeting(); if (g) await say(g); } }
   else if (text === '/trace') console.log(trace());
   else if (text === '/mood') console.log(bot.mood ? `  ${JSON.stringify(bot.mood)}` : '  This bot has no moods.');
   else if (text) await say(bot.respond(text));

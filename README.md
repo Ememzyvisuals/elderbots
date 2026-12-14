@@ -11,8 +11,9 @@ Each bot comes in two layers:
 | --- | --- | --- | --- |
 | ELIZA | 1966 | The DOCTOR script, word for word | Mama Eliza, a Lagos market auntie |
 | PARRY | 1972 | The original 1975 input data and mood model | Pere, a store clerk from Ikeja |
+| A.L.I.C.E. | 1995 | The 2011 ALICE AIML set, all 99,515 categories | Ada, a Lagos girl who speaks Pidgin |
 
-A.L.I.C.E., Racter, a Jabberwacky-style bot and a Dr. Sbaitso-style bot are being added.
+Racter, a Jabberwacky-style bot and a Dr. Sbaitso-style bot are being added.
 
 ## Try it
 
@@ -23,6 +24,8 @@ npm run chat        # Mama Eliza, Naija ELIZA
 npm run chat:en     # the original 1966 ELIZA (DOCTOR)
 npm run chat:parry  # PARRY (1972)
 npm run chat:pere   # Pere, the Naija PARRY
+npm run chat:alice  # A.L.I.C.E. (1995)
+npm run chat:ada    # Ada, the Naija A.L.I.C.E.
 npm run web         # web page at http://localhost:8080/apps/web/
 npm test
 ```
@@ -83,6 +86,15 @@ console.log(pere.respond('How far?'));
 console.log(pere.mood); // { fear, anger, mistrust, hurt }
 ```
 
+A.L.I.C.E. and Ada load a large brain, so open them with `loadBot`, which works for every bot:
+
+```js
+import { loadBot } from '@elderbots/brains/open.js';
+
+const ada = await loadBot('aliceNaija');
+console.log(ada.respond('Wetin be your name?'));
+```
+
 ## Repository layout
 
 | Path | What it is |
@@ -94,6 +106,7 @@ console.log(pere.mood); // { fear, anger, mistrust, hurt }
 | `apps/terminal` | Terminal chat. |
 | `apps/web` | Plain web chat page. |
 | `originals/eliza-1966` | Weizenbaum's original MAD-SLIP source code for reference. |
+| `originals/alice-2011` | The ALICE AIML set from the ALICE A.I. Foundation (aiml-en-us-foundation-alice). |
 | `originals/parry-1972` | Colby's original PARRY source and data files (MLISP, Stanford), from the CMU AI Repository. |
 | `tools` | Build scripts that bundle the brains and the PARRY data. |
 
@@ -109,6 +122,12 @@ PARRY was written by Kenneth Colby and his team at Stanford, in MLISP on the PDP
 
 One thing is missing from the archive: the file that held PARRY's reply text (PDAT). So the English replies are a reconstruction. Where a line appears in the January 1973 PARRY and DOCTOR session printed in RFC 439, it is used word for word ("I went to the track at Bay Meadows a while back.", "A bookie didn't pay me off once.", "You know, they know me."). The rest follow the persona in the concept table: Pat Smith, 28, a stock clerk at Sears in San Jose, two weeks in the VA hospital in Palo Alto. The tests check that the data loads in full and that the conversations run as written, not that they match a lost file.
 
+### A.L.I.C.E.
+
+A.L.I.C.E. was started by Richard Wallace in 1995 and runs on AIML, a pattern language in XML. The engine in `packages/core/src/aiml.js` is a full AIML 1.0 interpreter: the Graphmaster tree with `_`, words and `*` in that order, `that` and `topic` matching, and the template tags the ALICE set uses (srai, star, set and get, condition, random, person, gender, think and the rest). It loads the 2011 ALICE set from the ALICE A.I. Foundation unchanged, all 99,515 categories. The set is under the GNU GPL, as its files say.
+
+Ada is the Naija layer. It loads the whole ALICE set first and puts about 460 new categories on top. Some turn Pidgin into English so ALICE's own answers still work ("Wetin be your name?" goes to WHAT IS YOUR NAME), and some answer as a Lagos girl would: greetings in Pidgin, Yoruba, Igbo and Hausa, jollof, NEPA, danfo, Fela and Wizkid, sapa, proverbs. Her own facts (born in Yaba, likes jollof) are bot properties in `packages/brains/alice-brains.js`, and her categories are in `packages/brains/scripts/naija-alice`.
+
 ## Credits
 
 - Joseph Weizenbaum: ELIZA and the DOCTOR script (1966).
@@ -116,6 +135,7 @@ One thing is missing from the archive: the file that held PARRY's reply text (PD
 - Anthony Hay: CACM script transcription and the reference reconstruction.
 - Kenneth Colby, Sylvia Weber, Franklin Hilf and Horace Enea: PARRY (Stanford, 1971 to 1975).
 - Vint Cerf: RFC 439, the printed PARRY and DOCTOR session.
+- Richard Wallace and the ALICE A.I. Foundation: A.L.I.C.E. and AIML (1995 to 2011).
 - Mark Kantrowitz: the CMU Artificial Intelligence Repository that kept the PARRY source.
 
 ## Licence

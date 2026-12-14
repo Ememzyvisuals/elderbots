@@ -13,9 +13,12 @@
     "chat:en": "node apps/terminal/chat.js en",
     "web": "node apps/web/serve.js",
     "build:parry": "node tools/build-parry.mjs",
-    "build": "node tools/build-parry.mjs && node tools/build-brains.mjs",
+    "build": "node tools/build-parry.mjs && node tools/build-aiml.mjs && node tools/build-brains.mjs",
     "chat:parry": "node apps/terminal/chat.js parryEn",
-    "chat:pere": "node apps/terminal/chat.js parryNaija"
+    "chat:pere": "node apps/terminal/chat.js parryNaija",
+    "build:aiml": "node tools/build-aiml.mjs",
+    "chat:alice": "node apps/terminal/chat.js aliceEn",
+    "chat:ada": "node apps/terminal/chat.js aliceNaija"
   },
   "engines": {
     "node": ">=18"

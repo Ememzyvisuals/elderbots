@@ -80,6 +80,8 @@ export const elizaNaija = {
 
 import { parryEn, parryNaija } from './parry-brains.js';
 export { parryEn, parryNaija };
+import { aliceEn, aliceNaija } from './alice-brains.js';
+export { aliceEn, aliceNaija };
 
-export const brains = { elizaEn, elizaNaija, parryEn, parryNaija };
+export const brains = { elizaEn, elizaNaija, parryEn, parryNaija, aliceEn, aliceNaija };
 export default brains;
