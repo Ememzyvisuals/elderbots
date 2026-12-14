@@ -84,6 +84,8 @@ import { aliceEn, aliceNaija } from './alice-brains.js';
 export { aliceEn, aliceNaija };
 import { racterEn, racterNaija } from './racter-brains.js';
 export { racterEn, racterNaija };
+import { jabberEn, jabberNaija } from './jabber-brains.js';
+export { jabberEn, jabberNaija };
 
-export const brains = { elizaEn, elizaNaija, parryEn, parryNaija, aliceEn, aliceNaija, racterEn, racterNaija };
+export const brains = { elizaEn, elizaNaija, parryEn, parryNaija, racterEn, racterNaija, aliceEn, aliceNaija, jabberEn, jabberNaija };
 export default brains;

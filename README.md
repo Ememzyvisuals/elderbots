@@ -13,6 +13,7 @@ Each bot comes in two layers:
 | PARRY | 1972 | The original 1975 input data and mood model | Pere, a store clerk from Ikeja |
 | Racter | 1984 | The MS-DOS data files, run on a rebuilt INRAC machine | Akpos, a Naija raconteur |
 | A.L.I.C.E. | 1995 | The 2011 ALICE AIML set, all 99,515 categories | Ada, a Lagos girl who speaks Pidgin |
+| Jabber | 1997 | A learning bot in the style of Jabberwacky (the original is not public) | Amebo, the gossip of the street |
 
  a Jabberwacky-style bot and a Dr. Sbaitso-style bot are being added.
 
@@ -29,6 +30,8 @@ npm run chat:racter # Racter (1984)
 npm run chat:akpos  # Akpos, the Naija Racter
 npm run chat:alice  # A.L.I.C.E. (1995)
 npm run chat:ada    # Ada, the Naija A.L.I.C.E.
+npm run chat:jabber # Jabber, in the style of Jabberwacky
+npm run chat:amebo  # Amebo, the Naija learning bot
 npm run web         # web page at http://localhost:8080/apps/web/
 npm test
 ```
@@ -138,6 +141,10 @@ A.L.I.C.E. was started by Richard Wallace in 1995 and runs on AIML, a pattern la
 
 Ada is the Naija layer. It loads the whole ALICE set first and puts about 460 new categories on top. Some turn Pidgin into English so ALICE's own answers still work ("Wetin be your name?" goes to WHAT IS YOUR NAME), and some answer as a Lagos girl would: greetings in Pidgin, Yoruba, Igbo and Hausa, jollof, NEPA, danfo, Fela and Wizkid, sapa, proverbs. Her own facts (born in Yaba, likes jollof) are bot properties in `packages/brains/alice-brains.js`, and her categories are in `packages/brains/scripts/naija-alice`.
 
+### Jabber and Amebo
+
+Jabberwacky (Rollo Carpenter, from 1988, on the web from 1997) has no rules about language. It keeps every conversation, and when you say something it finds a moment when it said something like that itself, then answers with what the person said back. Its code was never published, so Jabber is a new bot that works the same way, in `packages/core/src/jabber.js`. It starts from a small set of seed conversations (`packages/brains/scripts/jabber-en.txt`) and learns every answer people give it. Amebo starts from Pidgin chat (`jabber-naija.txt`) and does the same: whatever you tell Amebo, the next person may hear. `bot.export()` gives what a bot has learned and `bot.load(data)` gives it back; the web page keeps it in the browser.
+
 ## Credits
 
 - Joseph Weizenbaum: ELIZA and the DOCTOR script (1966).
@@ -147,6 +154,7 @@ Ada is the Naija layer. It loads the whole ALICE set first and puts about 460 ne
 - Vint Cerf: RFC 439, the printed PARRY and DOCTOR session.
 - William Chamberlain and Thomas Etter: Racter and INRAC (1983 to 1985).
 - Greg Kennedy: INRAC reverse engineering. fergusq: the copy of the Racter data files.
+- Rollo Carpenter: Jabberwacky, the idea Jabber and Amebo follow.
 - Richard Wallace and the ALICE A.I. Foundation: A.L.I.C.E. and AIML (1995 to 2011).
 - Mark Kantrowitz: the CMU Artificial Intelligence Repository that kept the PARRY source.
 

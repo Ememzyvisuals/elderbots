@@ -16,7 +16,9 @@ async function start() {
   const b = brains[$('brain').value];
   $('about').textContent = 'Loading...';
   bot = await loadBot(b.id);
-  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada', racterEn: 'Racter', racterNaija: 'Akpos' }[b.id] || b.name;
+  // the learning bots keep what they learned in this browser
+  if (bot.load) { try { bot.load(JSON.parse(localStorage.getItem(`elderbots:${b.id}`) || 'null')); } catch {} }
+  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada', racterEn: 'Racter', racterNaija: 'Akpos', jabberEn: 'Jabber', jabberNaija: 'Amebo' }[b.id] || b.name;
   $('about').textContent = `${b.year}, ${b.language}. ${b.character}.`;
   $('log').textContent = '';
   const hello = bot.greeting();
@@ -40,5 +42,6 @@ $('form').onsubmit = (e) => {
   $('say').value = '';
   add('You', text, 'you');
   add(label, bot.respond(text), 'bot');
+  if (bot.export) { try { localStorage.setItem(`elderbots:${$('brain').value}`, JSON.stringify(bot.export())); } catch {} }
 };
 start();

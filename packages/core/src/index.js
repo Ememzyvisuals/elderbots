@@ -6,3 +6,4 @@ export { formatText } from './format.js';
 export { Parry, createParry, parseParryData, parseReplies } from './parry.js';
 export { AimlBot, Graphmaster, parseXml, readAiml, createAimlBot, DEFAULT_SUBSTITUTIONS } from './aiml.js';
 export { Inrac, createInrac, parseRac, inflect } from './inrac.js';
+export { Jabber, createJabber, parseConversations } from './jabber.js';

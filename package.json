@@ -13,7 +13,7 @@
     "chat:en": "node apps/terminal/chat.js en",
     "web": "node apps/web/serve.js",
     "build:parry": "node tools/build-parry.mjs",
-    "build": "node tools/build-parry.mjs && node tools/build-aiml.mjs && node tools/build-racter.mjs && node tools/build-brains.mjs",
+    "build": "node tools/build-parry.mjs && node tools/build-aiml.mjs && node tools/build-racter.mjs && node tools/build-jabber.mjs && node tools/build-brains.mjs",
     "chat:parry": "node apps/terminal/chat.js parryEn",
     "chat:pere": "node apps/terminal/chat.js parryNaija",
     "build:aiml": "node tools/build-aiml.mjs",
@@ -21,7 +21,10 @@
     "chat:ada": "node apps/terminal/chat.js aliceNaija",
     "build:racter": "node tools/build-racter.mjs",
     "chat:racter": "node apps/terminal/chat.js racterEn",
-    "chat:akpos": "node apps/terminal/chat.js racterNaija"
+    "chat:akpos": "node apps/terminal/chat.js racterNaija",
+    "build:jabber": "node tools/build-jabber.mjs",
+    "chat:jabber": "node apps/terminal/chat.js jabberEn",
+    "chat:amebo": "node apps/terminal/chat.js jabberNaija"
   },
   "engines": {
     "node": ">=18"

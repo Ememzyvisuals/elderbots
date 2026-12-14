@@ -11,7 +11,8 @@
     "./scripts/*": "./scripts/*",
     "./alice-brains.js": "./alice-brains.js",
     "./aiml/*": "./aiml/*",
-    "./racter-brains.js": "./racter-brains.js"
+    "./racter-brains.js": "./racter-brains.js",
+    "./jabber-brains.js": "./jabber-brains.js"
   },
   "files": [
     "index.js",
@@ -23,7 +24,9 @@
     "alice-brains.js",
     "aiml",
     "racter-brains.js",
-    "racter-data.js"
+    "racter-data.js",
+    "jabber-brains.js",
+    "jabber-data.js"
   ],
   "license": "UNLICENSED"
 }

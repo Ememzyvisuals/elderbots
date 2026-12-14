@@ -21,8 +21,9 @@ export function render() {
   // Brains for the other engines are plain modules, re-exported here.
   out += `import { parryEn, parryNaija } from './parry-brains.js';\nexport { parryEn, parryNaija };\n`;
   out += `import { aliceEn, aliceNaija } from './alice-brains.js';\nexport { aliceEn, aliceNaija };\n`;
-  out += `import { racterEn, racterNaija } from './racter-brains.js';\nexport { racterEn, racterNaija };\n\n`;
-  names.push('parryEn', 'parryNaija', 'aliceEn', 'aliceNaija', 'racterEn', 'racterNaija');
+  out += `import { racterEn, racterNaija } from './racter-brains.js';\nexport { racterEn, racterNaija };\n`;
+  out += `import { jabberEn, jabberNaija } from './jabber-brains.js';\nexport { jabberEn, jabberNaija };\n\n`;
+  names.push('parryEn', 'parryNaija', 'racterEn', 'racterNaija', 'aliceEn', 'aliceNaija', 'jabberEn', 'jabberNaija');
   out += `export const brains = { ${names.join(', ')} };\nexport default brains;\n`;
   return out;
 }

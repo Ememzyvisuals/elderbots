@@ -5,6 +5,7 @@ import { Eliza } from '../core/src/engine.js';
 import { Parry } from '../core/src/parry.js';
 import { AimlBot } from '../core/src/aiml.js';
 import { Inrac } from '../core/src/inrac.js';
+import { Jabber } from '../core/src/jabber.js';
 import { brains } from './index.js';
 
 const pick = (idOrBrain) => {
@@ -13,10 +14,11 @@ const pick = (idOrBrain) => {
   return b;
 };
 
-// Open a brain whose data is already in memory (ELIZA, PARRY and Racter brains).
+// Open a brain whose data is already in memory (ELIZA, PARRY, Racter and the learning bots).
 export function openBot(idOrBrain, options = {}) {
   const b = pick(idOrBrain);
   if (b.engine === 'parry') return new Parry(b.load(options.version), options);
+  if (b.engine === 'jabber') { const { text, options: base } = b.load(); return new Jabber(text, { ...base, ...options }); }
   if (b.engine === 'inrac') { const { files, options: base } = b.load(); return new Inrac(files, { ...base, ...options }); }
   if (b.engine === 'aiml') throw new Error(`${b.name} loads its data from a file. Use: await loadBot('${b.id}')`);
   return new Eliza(b.script, { ...b.options, ...options });
