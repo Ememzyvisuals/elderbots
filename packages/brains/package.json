@@ -1,7 +1,7 @@
 {
   "name": "@elderbots/brains",
   "version": "0.1.0",
-  "description": "Editable brains for Elderbots: ELIZA, PARRY and A.L.I.C.E., each with an original English version and a Naija version.",
+  "description": "Editable brains for Elderbots: ELIZA, PARRY, A.L.I.C.E. and Racter, each with an original English version and a Naija version.",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -10,7 +10,8 @@
     "./parry-brains.js": "./parry-brains.js",
     "./scripts/*": "./scripts/*",
     "./alice-brains.js": "./alice-brains.js",
-    "./aiml/*": "./aiml/*"
+    "./aiml/*": "./aiml/*",
+    "./racter-brains.js": "./racter-brains.js"
   },
   "files": [
     "index.js",
@@ -20,7 +21,9 @@
     "brains.json",
     "scripts",
     "alice-brains.js",
-    "aiml"
+    "aiml",
+    "racter-brains.js",
+    "racter-data.js"
   ],
   "license": "UNLICENSED"
 }

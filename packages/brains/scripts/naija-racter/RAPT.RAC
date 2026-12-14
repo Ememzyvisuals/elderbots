@@ -1,0 +1,103 @@
+RAPT.IF   IBM  resident  6-6-85 sp. 6-6-85
+ 23 
+ 5 
+ 84 
+SECTION 23 rap  UNIQ
+ 5 
+ 20 
+SEC 24
+ 24 
+ 1 
+SECTION 25 rem remarks used by rap ALPH
+ 5 
+ 38 
+SECTION 26 sub  various subroutines UNIQ
+ 5 
+ 24 
+SEC 27 link
+ 5 
+ 1 
+A >1=18 ?*1 />2=F />20*2()2 \>20*2 *26CAST #
+x \# >45=20 >46=19 #
+x \# *5()20 #
+x ?20=45 #
+x /# *29A >20*2()20 #
+RAP *25D #
+xsue ?CSUE=end /# %SUE *30A #
+xhome ?59=end /# *23QHOME #
+xaphor ?50=end /# *23QAPHOR #
+xjoke *23QJOKE #
+xstory *23QSTORY #
+XEXIT  :PUTIV
+QJOKE #RND * * * #
+JOKE S *25J %JOKES *30A CR
+QHOME #RND * #
+HOME %HOME *30A
+QSTORY #RND * * * * #
+STORY ?65= />65="%STORIES1" $65 *30first
+QAPHOR #RND * *  #
+APHOR %APHOR *30A
+foo foo
+D $36 and I think say *2&N na $33 , abi?
+D $36 like $35 $32 well well.
+D $36 talk say if $19 , then $37 na $34 .
+D One $36 for fit talk say " <S $19 <"!
+D One *2.8&N $47 dey always fall for the hand of one *2.8&P $48 .
+D One *2.8(20)N $47 still never reach $37 .
+D Ehen. #*25D
+D Hmm. #*25D
+D I no know plenty $34 $47 <s .
+D I dey wonder if $48 <s like *2.10&NP ?
+D If "> S $19 <" happen to one $48 , *25TD .
+D If one $48 discover $30 , *25TD .
+D If one $48 hear say $19 , *25TD .
+D If one $48 marry one $47 , dem go call their pikin $37 $36 .
+D S $32 na #RND wahala. nonsense. correct. funny. better thing.
+D S $34 $48 !
+D S $34 $48 <s need $36 .
+D S $35 $48 <s and $34 $47 <s suppose dey together.
+D S $36 no go like $37 at all.
+D S $40 the $47 .
+D S $47 !
+D The $31 get *2.8&N way.
+D When one $47 marry one $48 , their pikin dem go be $47.9 $33 .
+D You go talk say *3&P na $31 ? $37 no go talk am.
+D You must be one $34 $48 .
+D Na so life be.
+D Abeg no vex, but $36 na $34 $48 .
+J $36 talk say this one sweet die:
+J I bet say you never hear this one:
+J you know this one?
+J you don hear this one?
+J see one funny one:
+J hear this one!
+J ehen, see one better one!
+J this one go crack your belle!
+TD e go be one *2.8&P $48
+TD e fit think say na $32
+TD e go see am as $33
+CAST  >47*2.7(20)P >48*2.7(20)N #
+X >31*2.8()47  >33*2.8()48 #
+X >35*7()47     >34*7()48        #
+X >30*2.1()47  >32*2.1()48 #
+X >36*3()47  >37*3()48
+Q ?Q /#
+X *15QUEST #
+x ?13= \?11= \# That one na *26SILLY question .
+X ?10=VERBQ \Just \be \*26GLAD \that /Yes, $13 $11 . #RND * * * #
+X  Anyway , make we *26PRETEND say $19 .
+SILLY #RND silly odd funny yeye strange interesting
+WHY #
+x ?1= \# #*26xWHYX
+x :F=1 ?i+0 \:D>1 #
+x >2= ?because />1=R /#  ?so /?that+1 />1=R #
+x /#  ?i,i'll,i've,i'm,i'd \:D>1 \# :F-1 >1=R #
+x ?1= \?PUNC/>1=L ?1=  \# #*26xWHYX
+x *17A *26AMARE #
+xWHYX ?1= \# >2=there,isn't,a,reason
+x >2=1 :F=1 ?i+0  \:D>2
+AMARE ?am />5=are /# ?are /?i-1 \* >5=am :F+1 #
+x >4=L >6=R >1=4,5,6
+PRETEND #RND pretend imagine suppose reason
+GLAD #RND glad happy content satisfied
+foo foo

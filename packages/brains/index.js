@@ -82,6 +82,8 @@ import { parryEn, parryNaija } from './parry-brains.js';
 export { parryEn, parryNaija };
 import { aliceEn, aliceNaija } from './alice-brains.js';
 export { aliceEn, aliceNaija };
+import { racterEn, racterNaija } from './racter-brains.js';
+export { racterEn, racterNaija };
 
-export const brains = { elizaEn, elizaNaija, parryEn, parryNaija, aliceEn, aliceNaija };
+export const brains = { elizaEn, elizaNaija, parryEn, parryNaija, aliceEn, aliceNaija, racterEn, racterNaija };
 export default brains;

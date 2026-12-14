@@ -16,7 +16,7 @@ async function start() {
   const b = brains[$('brain').value];
   $('about').textContent = 'Loading...';
   bot = await loadBot(b.id);
-  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada' }[b.id] || b.name;
+  label = { elizaEn: 'ELIZA', elizaNaija: 'Mama Eliza', parryEn: 'PARRY', parryNaija: 'Pere', aliceEn: 'A.L.I.C.E.', aliceNaija: 'Ada', racterEn: 'Racter', racterNaija: 'Akpos' }[b.id] || b.name;
   $('about').textContent = `${b.year}, ${b.language}. ${b.character}.`;
   $('log').textContent = '';
   const hello = bot.greeting();

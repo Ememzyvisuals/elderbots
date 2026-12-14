@@ -12,12 +12,12 @@ import readline from 'node:readline';
 import { loadBot, brains } from '../../packages/brains/open.js';
 
 const args = process.argv.slice(2);
-const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija', alice: 'aliceEn', ada: 'aliceNaija' };
+const short = { naija: 'elizaNaija', en: 'elizaEn', parry: 'parryEn', pere: 'parryNaija', alice: 'aliceEn', ada: 'aliceNaija', racter: 'racterEn', akpos: 'racterNaija' };
 const id = args.map((a) => short[a] || a).find((a) => brains[a]) || 'elizaNaija';
 const brain = brains[id];
 const teletype = args.includes('--teletype');
 const bot = await loadBot(id);
-const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE', aliceEn: 'ALICE', aliceNaija: 'ADA' }[id] || brain.name.toUpperCase();
+const who = { elizaEn: 'ELIZA', elizaNaija: 'MAMA ELIZA', parryEn: 'PARRY', parryNaija: 'PERE', aliceEn: 'ALICE', aliceNaija: 'ADA', racterEn: 'RACTER', racterNaija: 'AKPOS' }[id] || brain.name.toUpperCase();
 
 async function say(text) {
   if (!text) return;
