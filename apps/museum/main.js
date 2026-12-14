@@ -13,7 +13,7 @@ const stage = $('stage');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.82;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -22,7 +22,7 @@ scene.background = new THREE.Color('#12110f');
 scene.fog = new THREE.Fog('#12110f', 4, 11);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.35;
+scene.environmentIntensity = 0.22;
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 40);
 
@@ -30,14 +30,14 @@ const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshSta
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 // a museum plinth for the desk machines (the Teletype stands on its own stand)
-const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.74, 0.8), new THREE.MeshStandardMaterial({ color: '#bdb5a6', roughness: 0.9 }));
+const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.74, 0.8), new THREE.MeshStandardMaterial({ color: '#34302a', roughness: 0.85 }));
 plinth.position.y = 0.37; plinth.castShadow = true; plinth.receiveShadow = true; scene.add(plinth);
 
-scene.add(new THREE.HemisphereLight('#fff4e0', '#1a1712', 0.5));
-const spot = new THREE.SpotLight('#fff1dc', 26, 8, Math.PI / 7, 0.55, 1.6);
+scene.add(new THREE.HemisphereLight('#fff4e0', '#14120f', 0.22));
+const spot = new THREE.SpotLight('#fff1dc', 30, 8, Math.PI / 7, 0.6, 1.6);
 spot.position.set(0.9, 3.4, 1.8); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0004; spot.shadow.radius = 4;
 scene.add(spot, spot.target);
-const rim = new THREE.DirectionalLight('#9fb4d8', 0.6); rim.position.set(-2, 2.5, -2.5); scene.add(rim);
+const rim = new THREE.DirectionalLight('#9fb4d8', 0.9); rim.position.set(-2, 2.5, -2.5); scene.add(rim);
 const glow = new THREE.PointLight('#5dff8f', 0, 1.4, 2); scene.add(glow);
 
 // ---------- machines ----------
@@ -67,6 +67,9 @@ let screen = null;
 let current = null;
 let busyTimer = 0;
 const aim = { target: new THREE.Vector3(), pos: new THREE.Vector3() };
+// how the visitor is looking: turn (yaw), tilt (pitch) and how far away (zoom, 1 = the whole machine)
+const view = { yaw: 0, pitch: 0, zoom: 1, base: { target: new THREE.Vector3(), radius: 1, yaw: 0, pitch: 0 }, close: { target: new THREE.Vector3(), radius: 0.5 } };
+const ZOOM_MIN = 0.32, ZOOM_MAX = 1.5;
 
 function frame(item) {
   const box = new THREE.Box3().setFromObject(item.root);
@@ -75,9 +78,41 @@ function frame(item) {
   if (item.screenMesh) new THREE.Box3().setFromObject(item.screenMesh).getCenter(target); else box.getCenter(target);
   target.y += era.view.aim * size.y;
   const dist = era.view.distance * Math.max(size.y, size.x) + 0.35;
-  aim.target.copy(target);
-  aim.pos.set(target.x + dist * 0.18, target.y + dist * (0.12 + era.view.lift), target.z + dist);
+  const off = new THREE.Vector3(dist * 0.18, dist * (0.12 + era.view.lift), dist);
+  view.base.target.copy(target);
+  view.base.radius = off.length();
+  view.base.yaw = Math.atan2(off.x, off.z);
+  view.base.pitch = Math.asin(off.y / off.length());
+  // the close-up looks straight at the screen or the paper, filling most of the view
+  const sb = new THREE.Box3();
+  if (item.screenMesh) sb.setFromObject(item.screenMesh); else sb.copy(box);
+  const ss = sb.getSize(new THREE.Vector3());
+  sb.getCenter(view.close.target);
+  if (era.screen === 'paper') view.close.target.y = sb.min.y + Math.min(ss.y * 0.35, 0.16);
+  const w = era.screen === 'paper' ? Math.max(ss.x * 1.6, 0.3) : ss.x * 1.18;
+  const h = era.screen === 'paper' ? 0.36 : ss.y * 1.3;
+  const half = Math.max(h / 2, w / 2 / camera.aspect);
+  view.close.radius = half / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  resetView();
   spot.target.position.copy(target);
+}
+
+function resetView() { view.yaw = view.base.yaw; view.pitch = view.base.pitch; view.zoom = 1; updateAim(); }
+function setZoom(z) { view.zoom = THREE.MathUtils.clamp(z, ZOOM_MIN, ZOOM_MAX); updateAim(); }
+// zoom slides the camera from the whole machine towards the screen close-up
+function updateAim() {
+  const t = THREE.MathUtils.clamp((1 - view.zoom) / (1 - ZOOM_MIN), 0, 1);
+  const k = t * t * (3 - 2 * t);
+  aim.target.lerpVectors(view.base.target, view.close.target, k);
+  const radius = view.zoom >= 1 ? view.base.radius * view.zoom : THREE.MathUtils.lerp(view.base.radius, view.close.radius, k);
+  const yaw = THREE.MathUtils.lerp(view.yaw, view.yaw * 0.4, k), pitch = THREE.MathUtils.lerp(view.pitch, Math.min(view.pitch, 0.12), k);
+  aim.pos.set(
+    aim.target.x + radius * Math.cos(pitch) * Math.sin(yaw),
+    aim.target.y + radius * Math.sin(pitch),
+    aim.target.z + radius * Math.cos(pitch) * Math.cos(yaw),
+  );
+  const zb = document.getElementById('closeup');
+  if (zb) zb.textContent = view.zoom < 0.6 ? 'Whole machine' : 'Close up';
 }
 
 function botLabel() { return era.names[lang]; }
@@ -173,16 +208,44 @@ for (const e of eras) {
 
 // ---------- render loop ----------
 const pointer = new THREE.Vector2();
+const touches = new Map();
+let pinch = 0;
 stage.addEventListener('pointermove', (e) => {
   const r = stage.getBoundingClientRect();
   pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
 });
+canvas.addEventListener('pointerdown', (e) => { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', (e) => {
+  const p = touches.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  p.x = e.clientX; p.y = e.clientY;
+  if (touches.size === 1) {
+    view.yaw = THREE.MathUtils.clamp(view.yaw - dx * 0.006, view.base.yaw - 0.9, view.base.yaw + 0.9);
+    view.pitch = THREE.MathUtils.clamp(view.pitch + dy * 0.004, -0.05, 0.75);
+    updateAim();
+  } else if (touches.size === 2) {
+    const [a, b] = [...touches.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinch) setZoom(view.zoom * (pinch / d));
+    pinch = d;
+  }
+});
+const lift = (e) => { touches.delete(e.pointerId); if (touches.size < 2) pinch = 0; };
+canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(view.zoom * Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+canvas.addEventListener('dblclick', () => setZoom(view.zoom < 0.6 ? 1 : ZOOM_MIN));
+canvas.style.touchAction = 'none';
+$('zoom-in').addEventListener('click', () => setZoom(view.zoom * 0.8));
+$('zoom-out').addEventListener('click', () => setZoom(view.zoom / 0.8));
+$('closeup').addEventListener('click', () => setZoom(view.zoom < 0.6 ? 1 : ZOOM_MIN));
+$('reset-view').addEventListener('click', resetView);
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
   // narrow screens need the camera further back
   camera.fov = w / h < 1 ? 44 : 32;
   camera.updateProjectionMatrix();
+  if (current) { const z = view.zoom, y = view.yaw, p = view.pitch; frame(current); view.zoom = z; view.yaw = y; view.pitch = p; updateAim(); }
 }
 window.addEventListener('resize', resize); resize();
 
@@ -194,7 +257,8 @@ function loop(now) {
     screen.tick(dt);
     if (screen.draw(now) && screen.texture) screen.texture.needsUpdate = true;
   }
-  const want = aim.pos.clone().add(new THREE.Vector3(pointer.x * 0.12, -pointer.y * 0.06, 0));
+  const sway = touches.size ? 0 : 0.1 * Math.min(1, view.zoom);
+  const want = aim.pos.clone().add(new THREE.Vector3(pointer.x * sway, -pointer.y * sway * 0.5, 0));
   camera.position.lerp(want, 1 - Math.pow(0.02, dt));
   look.lerp(aim.target, 1 - Math.pow(0.01, dt));
   camera.lookAt(look);
@@ -207,4 +271,4 @@ const start = eras.find((e) => e.id === new URLSearchParams(location.search).get
 const startLang = new URLSearchParams(location.search).get('lang') === 'naija' ? 'naija' : 'original';
 look.set(0, 1, 0);
 enter(start, startLang);
-window.elderbotsMuseum = { enter: (id, l) => enter(eras.find((e) => e.id === id), l), get screen() { return screen; }, get bot() { return bot; } };
+window.elderbotsMuseum = { setZoom, resetView, enter: (id, l) => enter(eras.find((e) => e.id === id), l), get screen() { return screen; }, get bot() { return bot; } };

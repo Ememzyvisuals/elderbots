@@ -12,6 +12,19 @@
   --hover: #e6e3dc;
   --side-w: 280px;
   --col: 760px;
+  --shadow: 0 6px 24px rgba(40,35,25,.06);
+}
+[data-theme="dark"] {
+  --bg: #151412;
+  --side: #1b1a17;
+  --card: #211f1c;
+  --ink: #ece8df;
+  --muted: #9d978b;
+  --line: #2f2c27;
+  --bubble: #2b2925;
+  --hover: #28261f;
+  --shadow: 0 6px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -29,7 +42,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .side-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; }
 .wordmark { font-family: 'Ogaranya', Georgia, serif; font-size: 28px; text-decoration: none; color: var(--ink); line-height: 1; }
 .new { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 11px 14px; font-weight: 500; text-align: left; }
-.new:hover { border-color: #cfcbc2; }
+.new:hover { border-color: var(--muted); }
 .new svg { width: 18px; height: 18px; }
 .bots { display: flex; flex-direction: column; gap: 2px; }
 .bots h2 { font: 500 12px/1 'Outfit', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 14px 10px 8px; }
@@ -45,7 +58,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 
 /* main column */
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100dvh; }
-.top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 12px 14px; }
+.top { display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; padding: 12px 14px; }
 .icon { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: 12px; color: var(--ink); }
 .icon:hover { background: var(--hover); }
 .pill { justify-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
@@ -64,7 +77,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .opener:empty { display: none; }
 .starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; max-width: 560px; }
 .starters button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 16px; font-size: 15px; }
-.starters button:hover { border-color: #cfcbc2; }
+.starters button:hover { border-color: var(--muted); }
 
 .msg { margin-top: 22px; }
 .msg.from-me { display: flex; justify-content: flex-end; }
@@ -78,7 +91,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @keyframes blink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 
 /* composer */
-.composer { width: calc(100% - 28px); max-width: var(--col); margin: 0 auto 16px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 14px 12px 10px 18px; box-shadow: 0 6px 24px rgba(40,35,25,.06); }
+.composer { width: calc(100% - 28px); max-width: var(--col); margin: 0 auto 16px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 14px 12px 10px 18px; box-shadow: var(--shadow); }
 .composer textarea { display: block; width: 100%; border: 0; outline: 0; resize: none; background: none; font-size: 17px; line-height: 1.45; max-height: 180px; padding: 2px 0 10px; }
 .composer textarea::placeholder { color: #a3a098; }
 .composer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -86,7 +99,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .round { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; }
 .round svg { width: 19px; height: 19px; }
 .round:hover { background: var(--bg); }
-#mic[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+#mic[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .picker { position: relative; }
 .model { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 8px 8px 8px 10px; border-radius: 10px; font-weight: 500; font-size: 15px; white-space: nowrap; }
 .model:hover { background: var(--bg); }
@@ -99,13 +112,13 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .opt .y { font-size: 13px; color: var(--muted); align-self: center; }
 .opt .d { grid-column: 1 / -1; font-size: 13px; color: var(--muted); line-height: 1.35; }
 .opt[aria-selected="true"] { background: var(--bubble); }
-.voice { height: 38px; min-width: 38px; border-radius: 19px; border: 0; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0 9px; transition: background .15s; }
+.voice { height: 38px; min-width: 38px; border-radius: 19px; border: 0; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; padding: 0 9px; transition: background .15s; }
 .voice svg { width: 20px; height: 20px; stroke-width: 2.2; }
 .voice .send-word { display: none; font-weight: 500; font-size: 15px; padding: 0 8px; }
 .voice[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
 .composer.has-text .voice svg { display: none; }
 .composer.has-text .voice .send-word { display: inline; }
-.voice:hover { background: #3a3833; }
+.voice:hover { opacity: .85; }
 
 .only-mobile { display: none; }
 
@@ -123,3 +136,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .top { padding: 16px 22px; }
   .composer { margin-bottom: 26px; }
 }
+
+.top-end { justify-self: end; display: flex; gap: 2px; }
+.theme .moon { display: none; }
+[data-theme="dark"] .theme .moon { display: inline; }
+[data-theme="dark"] .theme .sun { display: none; }
+.dots i { background: var(--muted); }
+.composer textarea::placeholder { color: var(--muted); opacity: .8; }
