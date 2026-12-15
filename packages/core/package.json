@@ -7,5 +7,5 @@
   "exports": { ".": "./src/index.js" },
   "files": ["src"],
   "keywords": ["eliza", "chatbot", "rule-based", "npc", "retro", "pidgin", "nigeria"],
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

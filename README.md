@@ -216,4 +216,6 @@ Run `npm test` before you send a change. The original layers are tested against 
 
 ## Licence
 
-The original material in `originals/` keeps its own licence: the ELIZA source is public domain (CC0) from Weizenbaum's estate, and the ALICE AIML set is under the GNU GPL, as its files say. The licence for the Elderbots code will be added here.
+The Elderbots code is under the [MIT licence](LICENSE), copyright Ememzyvisuals.
+
+The original material in `originals/` keeps its own licence: the ELIZA source is public domain (CC0) from Weizenbaum's estate, and the ALICE AIML set is under the GNU GPL, as its files say. The A.L.I.C.E. brain in `packages/brains/aiml/` is built from that set, so it and Ada, who loads it, stay under the GPL.

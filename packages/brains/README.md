@@ -35,3 +35,7 @@ Copy one line in the Nigeria layer and change the word. For example, to add a pl
 ```
 
 Now "I dey Gbagada" gets "Gbagada! I know Gbagada well well. Wetin happen for there?". Names (`PERSON`), towns (`PLACE`), dishes (`DISH`), events (`EVENT`) and titles (`TITLE`) work the same way.
+
+## Licence
+
+The Elderbots code and scripts here are under the MIT licence (see `LICENSE` at the repo root). The A.L.I.C.E. brain (`aiml/alice.json`) is built from the ALICE AIML set and stays under the GNU GPL, as the original files say, and so does Ada, which loads it.
