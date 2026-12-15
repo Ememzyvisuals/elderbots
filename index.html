@@ -21,6 +21,7 @@
 </script>
 </head>
 <body>
+<div class="shell">
 <header class="bar">
   <a class="brand" href="./">Elderbots</a>
   <p class="tagline">Talk to the chatbots of 1966 to 1995, rebuilt rule by rule, with a Naija version of each.</p>
@@ -30,38 +31,43 @@
   </div>
 </header>
 
-<main>
+<main class="app" id="app">
+  <nav class="eras" id="eras" aria-label="Choose a bot"></nav>
+
   <section class="stage" id="stage" aria-label="The machine">
     <canvas id="view" aria-hidden="true"></canvas>
-    <div class="placard" id="placard">
-      <span class="year" id="year">1966</span>
-      <div>
-        <h1 class="who" id="who">ELIZA</h1>
-        <p class="machine" id="machine">Teletype Model 33</p>
-      </div>
-    </div>
-    <div class="viewer" role="group" aria-label="View">
-      <button type="button" id="closeup" class="wide">Close up</button>
+    <p class="status" id="status" role="status">Loading the machine</p>
+    <p class="hint" id="hint">Drag to turn the machine</p>
+    <div class="tools" role="group" aria-label="View">
+      <button type="button" id="closeup" class="wide" aria-label="Close up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg><span id="closeup-text">Close up</span></button>
       <button type="button" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
       <button type="button" id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
       <button type="button" id="reset-view" class="wide">Reset view</button>
     </div>
-    <div class="lang" role="group" aria-label="Version">
-      <button type="button" data-lang="original" aria-pressed="true">Original</button>
-      <button type="button" data-lang="naija" aria-pressed="false">Naija</button>
+  </section>
+
+  <section class="panel" aria-labelledby="who">
+    <div class="panel-head">
+      <div class="title">
+        <h1 class="who" id="who">ELIZA</h1>
+        <p class="machine"><span id="year">1966</span>, <span id="machine">Teletype Model 33</span> <button type="button" class="restart" id="restart">Start again</button></p>
+      </div>
+      <div class="lang" role="group" aria-label="Version">
+        <button type="button" data-lang="original" aria-pressed="true">Original</button>
+        <button type="button" data-lang="naija" aria-pressed="false">Naija</button>
+      </div>
     </div>
-    <p class="status" id="status" role="status">Loading the machine</p>
+    <div class="log" id="transcript" aria-live="polite"></div>
     <form class="talk" id="talk" autocomplete="off">
       <label class="sr" for="say">Your message</label>
       <input id="say" name="say" maxlength="300" placeholder="Type to ELIZA" enterkeyhint="send">
       <button type="submit" class="send">Send</button>
-      <button type="button" class="ghost" id="restart">Start again</button>
     </form>
   </section>
+</main>
+</div>
 
-  <nav class="eras" id="eras" aria-label="Choose a year"></nav>
-
-  <section class="room" aria-labelledby="room-title">
+<section class="room" aria-labelledby="room-title">
     <div>
       <h2 id="room-title">About this room</h2>
     </div>
@@ -78,9 +84,6 @@
       <p>Each bot also has a Naija version built on the same machinery. Mama Eliza, Pere, Dokita Sabi and Ada know Lagos, Pidgin, NEPA, japa and sapa, so you can see how the old tricks work in a place their makers never imagined.</p>
     </div>
   </section>
-
-  <div class="sr" id="transcript" aria-live="polite"></div>
-</main>
 
 <footer class="foot">
   <p>Elderbots is open source. Headings in Ogaranya by Nebo Ikechukwu Kingsley, text in Outfit.</p>
