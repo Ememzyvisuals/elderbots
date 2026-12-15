@@ -21,6 +21,7 @@ try {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 } catch { renderer = null; }
 const NO_3D = 'This browser cannot show the 3D machine, but you can still chat below.';
+if (!renderer) stage.classList.add('no3d');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#12110f');
