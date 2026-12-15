@@ -20,6 +20,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#12110f');
 scene.fog = new THREE.Fog('#12110f', 4, 11);
+// the room follows the page: a warm studio in light mode, a dark gallery in dark mode
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.22;
@@ -33,7 +34,21 @@ floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.74, 0.8), new THREE.MeshStandardMaterial({ color: '#34302a', roughness: 0.85 }));
 plinth.position.y = 0.37; plinth.castShadow = true; plinth.receiveShadow = true; scene.add(plinth);
 
-scene.add(new THREE.HemisphereLight('#fff4e0', '#14120f', 0.22));
+const hemi = new THREE.HemisphereLight('#fff4e0', '#14120f', 0.22);
+scene.add(hemi);
+function roomTheme() {
+  const light = document.documentElement.dataset.theme !== 'dark';
+  const back = light ? '#ddd5c6' : '#0d0c0b';
+  scene.background.set(back); scene.fog.color.set(back);
+  scene.fog.near = light ? 5 : 4; scene.fog.far = light ? 14 : 11;
+  floor.material.color.set(light ? '#cfc6b5' : '#1d1b18');
+  plinth.material.color.set(light ? '#8f8677' : '#34302a');
+  hemi.intensity = light ? 0.55 : 0.22;
+  hemi.groundColor.set(light ? '#8a8172' : '#14120f');
+  scene.environmentIntensity = light ? 0.32 : 0.22;
+}
+roomTheme();
+new MutationObserver(roomTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 const spot = new THREE.SpotLight('#fff1dc', 30, 8, Math.PI / 7, 0.6, 1.6);
 spot.position.set(0.9, 3.4, 1.8); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0004; spot.shadow.radius = 4;
 scene.add(spot, spot.target);
@@ -93,9 +108,8 @@ function frame(item) {
   const h = era.screen === 'paper' ? 0.36 : ss.y * 1.3;
   const half = Math.max(h / 2, w / 2 / camera.aspect);
   view.close.radius = half / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-  // the input bar covers the bottom of the stage, so lift the newest printed line clear of it
-  // (on a tall phone screen the paper shows far above the platen, so it needs a bigger lift)
-  if (era.screen === 'paper') view.close.target.y = camera.aspect < 1 ? sb.min.y + 0.05 - 0.22 * half : sb.min.y + 0.03;
+  // keep the newest printed line, just above the platen, in the middle of the close-up
+  if (era.screen === 'paper') view.close.target.y = sb.min.y + 0.04;
   resetView();
   spot.target.position.copy(target);
 }
@@ -114,8 +128,9 @@ function updateAim() {
     aim.target.y + radius * Math.sin(pitch),
     aim.target.z + radius * Math.cos(pitch) * Math.cos(yaw),
   );
-  const zb = document.getElementById('closeup');
-  if (zb) zb.textContent = view.zoom < 0.6 ? 'Whole machine' : 'Close up';
+  const zt = document.getElementById('closeup-text');
+  const label = view.zoom < 0.6 ? 'Whole machine' : 'Close up';
+  if (zt) { zt.textContent = label; zt.parentElement.setAttribute('aria-label', label); }
 }
 
 function botLabel() { return era.names[lang]; }
@@ -123,7 +138,13 @@ function botLabel() { return era.names[lang]; }
 async function enter(next, nextLang = lang) {
   const changing = next !== era || !current;
   era = next; lang = nextLang;
-  document.querySelectorAll('.era').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === era.id)));
+  document.querySelectorAll('.era').forEach((b) => {
+    b.setAttribute('aria-current', String(b.dataset.id === era.id));
+    const e = eras.find((x) => x.id === b.dataset.id);
+    b.querySelector('.bot').textContent = e.names[lang];
+    b.setAttribute('aria-label', `${e.id}, ${e.names[lang]} on the ${e.machine}`);
+  });
+  $('transcript').replaceChildren();
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   $('year').textContent = era.id;
   $('who').textContent = botLabel();
@@ -168,7 +189,18 @@ async function enter(next, nextLang = lang) {
   $('say').disabled = false;
   const hello = bot.greeting();
   if (hello) botSays(hello);
-  $('say').focus({ preventScroll: true });
+  // on a phone, focusing would pop the keyboard over the machine
+  if (matchMedia('(pointer: fine)').matches) $('say').focus({ preventScroll: true });
+}
+
+function logLine(who, text) {
+  const p = document.createElement('p');
+  p.className = `msg ${who}`;
+  const b = document.createElement('b'); b.textContent = who === 'you' ? 'You' : botLabel();
+  p.append(b, document.createTextNode(text));
+  const log = $('transcript'); log.append(p);
+  // a long answer shows from its first line, a short one sits at the bottom
+  log.scrollTop = p.offsetHeight > log.clientHeight - 16 ? p.offsetTop - 8 : log.scrollHeight;
 }
 
 function speak(text) {
@@ -181,7 +213,7 @@ function speak(text) {
 function botSays(text) {
   screen.say('bot', text);
   speak(bot?.lastSpoken !== undefined ? (bot.lastSpoken || text) : null);
-  const p = document.createElement('p'); p.textContent = `${botLabel()}: ${text}`; $('transcript').append(p);
+  logLine('bot', text);
 }
 
 $('talk').addEventListener('submit', (e) => {
@@ -191,7 +223,7 @@ $('talk').addEventListener('submit', (e) => {
   if (screen.busy) screen.finish();
   $('say').value = ''; screen.setDraft('');
   screen.say('you', text);
-  const p = document.createElement('p'); p.textContent = `You: ${text}`; $('transcript').append(p);
+  logLine('you', text);
   const reply = bot.respond(text);
   // a short pause, as if the machine were thinking
   clearTimeout(busyTimer);
@@ -204,8 +236,8 @@ document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('cli
 for (const e of eras) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'era'; b.dataset.id = e.id;
-  b.innerHTML = `<span class="year">${e.id}</span><span class="bot">${e.names.original} and ${e.names.naija}</span><span class="kit">${e.machine}</span>`;
-  b.addEventListener('click', () => { if (e !== era) enter(e, lang); stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  b.innerHTML = `<span class="year">${e.id}</span><span class="bot">${e.names.original}</span><span class="kit">${e.machine}</span>`;
+  b.addEventListener('click', () => { if (e !== era) enter(e, lang); });
   $('eras').append(b);
 }
 
@@ -223,6 +255,7 @@ canvas.addEventListener('pointermove', (e) => {
   const dx = e.clientX - p.x, dy = e.clientY - p.y;
   p.x = e.clientX; p.y = e.clientY;
   if (touches.size === 1) {
+    $('hint').classList.add('gone');
     view.yaw = THREE.MathUtils.clamp(view.yaw - dx * 0.006, view.base.yaw - 0.9, view.base.yaw + 0.9);
     view.pitch = THREE.MathUtils.clamp(view.pitch + dy * 0.004, -0.05, 0.75);
     updateAim();
@@ -273,5 +306,6 @@ requestAnimationFrame(loop);
 const start = eras.find((e) => e.id === new URLSearchParams(location.search).get('year')) || eras[0];
 const startLang = new URLSearchParams(location.search).get('lang') === 'naija' ? 'naija' : 'original';
 look.set(0, 1, 0);
+setTimeout(() => $('hint').classList.add('gone'), 7000);
 enter(start, startLang);
 window.elderbotsMuseum = { setZoom, resetView, enter: (id, l) => enter(eras.find((e) => e.id === id), l), get screen() { return screen; }, get bot() { return bot; } };
