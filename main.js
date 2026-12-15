@@ -93,8 +93,9 @@ function frame(item) {
   const h = era.screen === 'paper' ? 0.36 : ss.y * 1.3;
   const half = Math.max(h / 2, w / 2 / camera.aspect);
   view.close.radius = half / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-  // on a tall phone screen the paper shows far above the platen, so lift the newest line clear of the controls below
-  if (era.screen === 'paper' && camera.aspect < 1) view.close.target.y = sb.min.y + 0.05 - 0.22 * half;
+  // the input bar covers the bottom of the stage, so lift the newest printed line clear of it
+  // (on a tall phone screen the paper shows far above the platen, so it needs a bigger lift)
+  if (era.screen === 'paper') view.close.target.y = camera.aspect < 1 ? sb.min.y + 0.05 - 0.22 * half : sb.min.y + 0.03;
   resetView();
   spot.target.position.copy(target);
 }
