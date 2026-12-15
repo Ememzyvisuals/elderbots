@@ -51,10 +51,12 @@ button, input { font: inherit; color: inherit; }
 .stage { position: relative; width: 100%; height: min(78vh, 900px); min-height: 520px; background: var(--night); overflow: hidden; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-.placard { position: absolute; left: var(--pad); top: 28px; display: flex; align-items: flex-end; gap: 18px; color: #efe9dc; pointer-events: none; text-shadow: 0 0 3px rgba(0,0,0,0.75), 0 1px 16px rgba(0,0,0,0.7); }
+.placard { position: absolute; z-index: 1; left: var(--pad); top: 28px; display: flex; align-items: flex-end; gap: 18px; color: #efe9dc; pointer-events: none; text-shadow: 0 0 3px rgba(0,0,0,0.75), 0 1px 16px rgba(0,0,0,0.7); }
 .placard .year { font-size: clamp(54px, 7vw, 104px); line-height: 0.8; }
 .placard .who { margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; }
-.placard .machine { margin: 4px 0 0; color: #b4ac9c; font-size: 15px; }
+.placard .machine { margin: 4px 0 0; color: #d6cebe; font-size: 15px; }
+/* a soft shade behind the placard so it reads over light paper and pale machines */
+.placard::before { content: ''; position: absolute; z-index: -1; inset: -36px -64px -32px -48px; background: radial-gradient(closest-side, rgba(18,17,15,0.62), rgba(18,17,15,0.38) 55%, rgba(18,17,15,0)); pointer-events: none; }
 
 .lang { position: absolute; right: var(--pad); top: 32px; display: flex; border: 1px solid #4a453c; border-radius: 999px; padding: 3px; background: rgba(18,17,15,0.6); }
 .lang button { border: 0; background: transparent; color: #cfc7b6; padding: 8px 18px; border-radius: 999px; cursor: pointer; font-size: 15px; }

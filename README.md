@@ -1,6 +1,18 @@
 # Elderbots
 
-The historic rule-based chatbots, rebuilt in JavaScript, with a Nigerian layer on the same architecture. No LLM, no cost, works offline.
+Talk to the chatbots of 1966 to 1995, rebuilt rule by rule, with a Naija version of each.
+
+ELIZA, PARRY, Racter, Dr. Sbaitso, A.L.I.C.E. and a Jabberwacky style learning bot, rebuilt in plain JavaScript from their original scripts and data. Every bot also has a Naija layer: the same engine and the same rules, with a new script that speaks Nigerian Pidgin and Nigerian English and knows Nigerian life. No LLM, no API key, no cost, and it works offline.
+
+**Try it in your browser: [ememzyvisuals.github.io/elderbots](https://ememzyvisuals.github.io/elderbots/)**
+
+![The 3D museum: Dokita Sabi, the Naija Dr. Sbaitso, on a 1991 DOS PC](docs/screenshots/museum-desktop-light-1991-dokita-sabi.png)
+
+| Modern chat | On a phone | Dark mode |
+| --- | --- | --- |
+| ![Ada, the Naija A.L.I.C.E., in Modern chat](docs/screenshots/chat-desktop-light-ada-jollof.png) | ![Mama Eliza on the 1966 Teletype](docs/screenshots/museum-mobile-light-1966-mama-eliza.png) | ![Pere, the Naija PARRY, on a 1972 green-screen terminal](docs/screenshots/museum-desktop-dark-1972-pere.png) |
+
+## The bots
 
 Each bot comes in two layers:
 
@@ -12,13 +24,30 @@ Each bot comes in two layers:
 | ELIZA | 1966 | The DOCTOR script, word for word | Mama Eliza, a Lagos market auntie |
 | PARRY | 1972 | The original 1975 input data and mood model | Pere, a store clerk from Ikeja |
 | Racter | 1984 | The MS-DOS data files, run on a rebuilt INRAC machine | Akpos, a Naija raconteur |
-| A.L.I.C.E. | 1995 | The 2011 ALICE AIML set, all 99,515 categories | Ada, a Lagos girl who speaks Pidgin |
 | Dr. Sbaitso | 1991 | A recreation of the Sound Blaster doctor: name first, capitals, speech, SAY, PARITY ERROR (the original is not public) | Dokita Sabi, a Computer Village sound card doctor |
+| A.L.I.C.E. | 1995 | The 2011 ALICE AIML set, all 99,515 categories | Ada, a Lagos girl who speaks Pidgin |
 | Jabber | 1997 | A learning bot in the style of Jabberwacky (the original is not public) | Amebo, the gossip of the street |
 
-## Try it
+## The website: 3D museum and Modern chat
 
-Needs Node.js 18 or newer. Nothing to install.
+The website has two ways in:
+
+- **The museum:** pick an era and chat on the machine people used then. 1966 ELIZA prints on a Teletype Model 33, 1972 PARRY answers on a green-screen terminal, 1991 Dr. Sbaitso talks on a DOS PC, and 1995 A.L.I.C.E. chats in a Windows 95 window. Each machine is a 3D model refined in Blender, with era fonts on its screen or paper. Switch between Original and Naija, go close up, zoom and turn the machine.
+- **Modern chat:** all twelve bots in a modern chat window, with a side menu, a model picker, dictation where the browser has it, and replies read aloud.
+
+Both have a light and a dark mode and work on phones and desktops. The site is static: the bots run in your browser and nothing is sent to a server.
+
+## Run it yourself
+
+Needs Node.js 18 or newer. There is nothing to install.
+
+```
+git clone https://github.com/Ememzyvisuals/elderbots.git
+cd elderbots
+npm run museum      # then open http://localhost:8080/apps/museum/
+```
+
+Or chat in the terminal:
 
 ```
 npm run chat        # Mama Eliza, Naija ELIZA
@@ -26,29 +55,29 @@ npm run chat:en     # the original 1966 ELIZA (DOCTOR)
 npm run chat:parry  # PARRY (1972)
 npm run chat:pere   # Pere, the Naija PARRY
 npm run chat:racter # Racter (1984)
+npm run chat:akpos  # Akpos, the Naija Racter
 npm run chat:sbaitso # Dr. Sbaitso style (1991)
 npm run chat:sabi   # Dokita Sabi, the Naija Dr. Sbaitso
-npm run chat:akpos  # Akpos, the Naija Racter
 npm run chat:alice  # A.L.I.C.E. (1995)
 npm run chat:ada    # Ada, the Naija A.L.I.C.E.
 npm run chat:jabber # Jabber, in the style of Jabberwacky
 npm run chat:amebo  # Amebo, the Naija learning bot
-npm run web         # web page at http://localhost:8080/apps/web/
-npm run museum      # then open http://localhost:8080/apps/museum/ (3D museum) or /apps/museum/chat.html (Modern chat)
-npm run npc-server  # NPC server for Godot, Unity and other engines (port 7701)
 npm test
 ```
 
-## The website: 3D museum and Modern chat
-
-`apps/museum` is the Elderbots website. It has two ways in:
-
-- **The museum** (`index.html`): pick an era and chat on the machine people used then. 1966 ELIZA prints on a Teletype Model 33, 1972 PARRY answers on a green-screen terminal, 1991 Dr. Sbaitso talks on a DOS PC, and 1995 A.L.I.C.E. chats in a Windows 95 window. Each machine is a 3D model refined in Blender, with era fonts on its screen or paper. Switch between Original and Naija at the top right.
-- **Modern chat** (`chat.html`): the same bots in a modern chat window, with a side menu, a model picker for all twelve bots, dictation where the browser has it, and replies read aloud. Works on phones and desktops.
-
-`npm run build:site` builds a static copy into `dist/`. `vercel.json` is set up so Vercel can build and serve it.
-
 In the terminal chat, add `--teletype` to print slowly like the 1966 Teletype, type `/trace` to see how the last reply was made, `/mood` to see PARRY's fear, anger, mistrust and hurt, and `/quit` to leave.
+
+Other commands:
+
+```
+npm run web         # a plain web chat page at http://localhost:8080/apps/web/
+npm run npc-server  # NPC server for Godot, Unity and other engines (port 7701)
+npm run build:site  # build the website into dist/ (GitHub Pages and Vercel serve this)
+```
+
+## Elderbots as game NPCs
+
+`packages/npc-kit` turns any bot into a character in your game: helpers for the web and three.js, a small local server that Godot, Unity and other engines can talk to, ready engine scripts, and a three.js demo of a small Lagos compound where you walk up to Mama Eliza, Pere or Dokita Sabi and talk. The bots are tiny and run without a network, so they cost nothing per player. See `packages/npc-kit/README.md`.
 
 ## A chat with Mama Eliza
 
@@ -175,6 +204,16 @@ Jabberwacky (Rollo Carpenter, from 1988, on the web from 1997) has no rules abou
 - Richard Wallace and the ALICE A.I. Foundation: A.L.I.C.E. and AIML (1995 to 2011).
 - Mark Kantrowitz: the CMU Artificial Intelligence Repository that kept the PARRY source.
 
+## Contributing
+
+Issues and pull requests are welcome, above all:
+
+- new Naija lines and better Pidgin for any bot (the scripts are plain text in `packages/brains/scripts`),
+- a layer in another language on the same engines,
+- more era machines for the museum.
+
+Run `npm test` before you send a change. The original layers are tested against the original transcripts, so a change must keep those replies word for word.
+
 ## Licence
 
-Not chosen yet. This repository is private.
+The original material in `originals/` keeps its own licence: the ELIZA source is public domain (CC0) from Weizenbaum's estate, and the ALICE AIML set is under the GNU GPL, as its files say. The licence for the Elderbots code will be added here.
