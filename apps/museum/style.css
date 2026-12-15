@@ -51,7 +51,7 @@ button, input { font: inherit; color: inherit; }
 .stage { position: relative; width: 100%; height: min(78vh, 900px); min-height: 520px; background: var(--night); overflow: hidden; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-.placard { position: absolute; left: var(--pad); top: 28px; display: flex; align-items: flex-end; gap: 18px; color: #efe9dc; pointer-events: none; text-shadow: 0 1px 14px rgba(0,0,0,0.6); }
+.placard { position: absolute; left: var(--pad); top: 28px; display: flex; align-items: flex-end; gap: 18px; color: #efe9dc; pointer-events: none; text-shadow: 0 0 3px rgba(0,0,0,0.75), 0 1px 16px rgba(0,0,0,0.7); }
 .placard .year { font-size: clamp(54px, 7vw, 104px); line-height: 0.8; }
 .placard .who { margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; }
 .placard .machine { margin: 4px 0 0; color: #b4ac9c; font-size: 15px; }
