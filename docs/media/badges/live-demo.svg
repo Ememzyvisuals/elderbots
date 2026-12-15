@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="234" height="28" role="img" aria-label="LIVE DEMO: OPEN THE MUSEUM">
+<title>LIVE DEMO: OPEN THE MUSEUM</title>
+<clipPath id="r"><rect width="234" height="28" rx="5"/></clipPath>
+<g clip-path="url(#r)"><rect width="94" height="28" fill="#3a362f"/><rect x="94" width="140" height="28" fill="#1c1a17"/></g>
+<g fill="#f3efe6" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="10" font-weight="bold" text-anchor="middle" letter-spacing="1">
+<text x="47.0" y="17.5" textLength="70" lengthAdjust="spacingAndGlyphs">LIVE DEMO</text>
+<text x="164.0" y="17.5" textLength="116" lengthAdjust="spacingAndGlyphs">OPEN THE MUSEUM</text>
+</g></svg>

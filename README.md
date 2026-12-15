@@ -1,16 +1,54 @@
-# Elderbots
+<div align="center">
+
+<img src="docs/media/banner.png" alt="Elderbots: the chatbots of 1966 to 1995, rebuilt rule by rule, on a Teletype, a green-screen terminal, a DOS PC and a Windows 95 PC" width="100%">
+
+<p>
+  <a href="https://ememzyvisuals.github.io/elderbots/"><img src="docs/media/badges/live-demo.svg" alt="Live demo"></a>
+  <a href="LICENSE"><img src="docs/media/badges/licence.svg" alt="MIT licence"></a>
+  <img src="docs/media/badges/llm.svg" alt="No LLM">
+  <img src="docs/media/badges/dependencies.svg" alt="Zero dependencies">
+  <img src="docs/media/badges/bots.svg" alt="12 bots">
+</p>
+
+**[Try it in your browser](https://ememzyvisuals.github.io/elderbots/)** &nbsp;|&nbsp; [The bots](#the-bots) &nbsp;|&nbsp; [How it works](#how-it-works) &nbsp;|&nbsp; [Run it yourself](#run-it-yourself) &nbsp;|&nbsp; [Game NPCs](#elderbots-as-game-npcs)
+
+</div>
+
+<br>
 
 Talk to the chatbots of 1966 to 1995, rebuilt rule by rule, with a Naija version of each.
 
 ELIZA, PARRY, Racter, Dr. Sbaitso, A.L.I.C.E. and a Jabberwacky style learning bot, rebuilt in plain JavaScript from their original scripts and data. Every bot also has a Naija layer: the same engine and the same rules, with a new script that speaks Nigerian Pidgin and Nigerian English and knows Nigerian life. No LLM, no API key, no cost, and it works offline.
 
-**Try it in your browser: [ememzyvisuals.github.io/elderbots](https://ememzyvisuals.github.io/elderbots/)**
+## The museum
 
-![The 3D museum: Dokita Sabi, the Naija Dr. Sbaitso, on a 1991 DOS PC](docs/screenshots/museum-desktop-light-1991-dokita-sabi.png)
+Sit at the machine people really chatted on. Each one is a 3D model refined in Blender, with era fonts on its paper or screen. Drag to turn it, zoom in close, and switch between the original bot and its Naija version.
 
-| Modern chat | On a phone | Dark mode |
-| --- | --- | --- |
-| ![Ada, the Naija A.L.I.C.E., in Modern chat](docs/screenshots/chat-desktop-light-ada-jollof.png) | ![Mama Eliza on the 1966 Teletype](docs/screenshots/museum-mobile-light-1966-mama-eliza.png) | ![Pere, the Naija PARRY, on a 1972 green-screen terminal](docs/screenshots/museum-desktop-dark-1972-pere.png) |
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/machine-1966.gif" alt="1966: ELIZA on a Teletype Model 33" width="100%"><br><b>1966</b> &nbsp; ELIZA and Mama Eliza on a Teletype Model 33</td>
+    <td width="50%" align="center"><img src="docs/media/machine-1972.gif" alt="1972: PARRY on a green-screen terminal" width="100%"><br><b>1972</b> &nbsp; PARRY and Pere on a green-screen terminal</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/machine-1991.gif" alt="1991: Dr. Sbaitso on a DOS PC" width="100%"><br><b>1991</b> &nbsp; Dr. Sbaitso and Dokita Sabi on a DOS PC</td>
+    <td width="50%" align="center"><img src="docs/media/machine-1995.gif" alt="1995: A.L.I.C.E. on a Windows 95 PC" width="100%"><br><b>1995</b> &nbsp; A.L.I.C.E. and Ada on a Windows 95 PC</td>
+  </tr>
+</table>
+
+![The museum on a desktop: Dokita Sabi, the Naija Dr. Sbaitso, on a 1991 DOS PC, with the conversation beside it](docs/screenshots/museum-desktop-light-1991-dokita-sabi.png)
+
+<table>
+  <tr>
+    <th width="33%">Modern chat</th>
+    <th width="33%">On a phone</th>
+    <th width="33%">Dark mode</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/chat-mobile-light-ada-jollof.png" alt="Ada, the Naija A.L.I.C.E., in Modern chat on a phone"></td>
+    <td><img src="docs/screenshots/museum-mobile-light-1966-mama-eliza.png" alt="Mama Eliza on the 1966 Teletype, on a phone"></td>
+    <td><img src="docs/screenshots/museum-mobile-dark-1972-pere.png" alt="Pere, the Naija PARRY, on a 1972 green-screen terminal in dark mode"></td>
+  </tr>
+</table>
 
 ## The bots
 
@@ -24,16 +62,36 @@ Each bot comes in two layers:
 | ELIZA | 1966 | The DOCTOR script, word for word | Mama Eliza, a Lagos market auntie |
 | PARRY | 1972 | The original 1975 input data and mood model | Pere, a store clerk from Ikeja |
 | Racter | 1984 | The MS-DOS data files, run on a rebuilt INRAC machine | Akpos, a Naija raconteur |
-| Dr. Sbaitso | 1991 | A recreation of the Sound Blaster doctor: name first, capitals, speech, SAY, PARITY ERROR (the original is not public) | Dokita Sabi, a Computer Village sound card doctor |
+| Dr. Sbaitso | 1991 | A recreation: name first, capitals, speech, PARITY ERROR (the original is not public) | Dokita Sabi, a Computer Village sound card doctor |
 | A.L.I.C.E. | 1995 | The 2011 ALICE AIML set, all 99,515 categories | Ada, a Lagos girl who speaks Pidgin |
 | Jabber | 1997 | A learning bot in the style of Jabberwacky (the original is not public) | Amebo, the gossip of the street |
+
+## How it works
+
+There is no model and no training. Each bot is a hand-written script of patterns and answers, run by a small engine that copies the original program's tricks.
+
+```mermaid
+flowchart LR
+  A([You type a line]) --> B[Engine<br>ELIZA, PARRY, Racter,<br>Sbaitso, AIML or Jabber]
+  S1[(Original script)] --> B
+  S2[(Naija script)] --> B
+  B --> C([Reply])
+  C --> T[Terminal]
+  C --> M[3D museum]
+  C --> W[Modern chat]
+  C --> N[Game NPCs]
+```
+
+The engines live in `packages/core`, the scripts in `packages/brains`, and the website in `apps/museum`. See [Repository layout](#repository-layout) for the rest.
 
 ## The website: 3D museum and Modern chat
 
 The website has two ways in:
 
-- **The museum:** pick an era and chat on the machine people used then. 1966 ELIZA prints on a Teletype Model 33, 1972 PARRY answers on a green-screen terminal, 1991 Dr. Sbaitso talks on a DOS PC, and 1995 A.L.I.C.E. chats in a Windows 95 window. Each machine is a 3D model refined in Blender, with era fonts on its screen or paper. Switch between Original and Naija, go close up, zoom and turn the machine.
+- **The museum:** pick a year at the top and chat on the machine people used then. 1966 ELIZA prints on a Teletype Model 33, 1972 PARRY answers on a green-screen terminal, 1991 Dr. Sbaitso talks on a DOS PC, and 1995 A.L.I.C.E. chats in a Windows 95 window. Each machine is a 3D model refined in Blender, with era fonts on its screen or paper. Switch between Original and Naija, go close up, zoom and turn the machine.
 - **Modern chat:** all twelve bots in a modern chat window, with a side menu, a model picker, dictation where the browser has it, and replies read aloud.
+
+![Modern chat on a desktop, with Ada and the model picker](docs/screenshots/chat-desktop-light-ada-jollof.png)
 
 Both have a light and a dark mode and work on phones and desktops. The site is static: the bots run in your browser and nothing is sent to a server.
 
