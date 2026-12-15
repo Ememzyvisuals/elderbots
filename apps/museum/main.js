@@ -10,19 +10,23 @@ const canvas = $('view');
 const stage = $('stage');
 
 // ---------- the room ----------
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.82;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// if the browser cannot draw 3D, the chat still works and the stage says why
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.82;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+} catch { renderer = null; }
+const NO_3D = 'This browser cannot show the 3D machine, but you can still chat below.';
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#12110f');
 scene.fog = new THREE.Fog('#12110f', 4, 11);
 // the room follows the page: a warm studio in light mode, a dark gallery in dark mode
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+if (renderer) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.22;
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 40);
@@ -154,38 +158,40 @@ async function enter(next, nextLang = lang) {
   $('status').textContent = 'Loading the machine';
   $('say').disabled = true;
 
-  const [item] = await Promise.all([machine(era), document.fonts.ready]);
-  if (changing) {
-    if (current) scene.remove(current.root);
-    current = item; scene.add(item.root);
-    const onStand = era.screen === 'paper';
-    plinth.visible = !onStand;
-    item.root.position.set(0, onStand ? 0 : 0.74, 0);
-    item.root.updateMatrixWorld(true);
-  }
-  // the screen texture for this bot
-  screen = new EraScreen(era.screen, { botName: botLabel(), cps: era.cps });
-  const tex = new THREE.CanvasTexture(screen.canvas);
-  tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = !!era.flipY; // glTF UVs put v=0 at the top tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  if (era.screen === 'paper') {
-    current.screenMesh.material = new THREE.MeshStandardMaterial({ map: tex, color: '#dcd8ce', roughness: 0.95, side: THREE.DoubleSide });
-    glow.intensity = 0;
-  } else {
-    current.screenMesh.material = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff', emissiveMap: tex, emissiveIntensity: 1.2, roughness: 0.45, metalness: 0, envMapIntensity: 0.2 });
-    glow.color.set({ green: '#5dff8f', dos: '#3b4dff', win95: '#47b3b3' }[era.screen]);
-    glow.intensity = 0;
-  }
-  screen.texture = tex;
-  const c = new THREE.Box3().setFromObject(current.screenMesh).getCenter(new THREE.Vector3());
-  glow.position.set(c.x, c.y, c.z + 0.25);
-  frame(current);
-  if (changing) { camera.position.copy(aim.pos).add(new THREE.Vector3(0.25, 0.1, 0.6)); }
+  try {
+    const [item] = await Promise.all([machine(era), document.fonts.ready]);
+    if (changing) {
+      if (current) scene.remove(current.root);
+      current = item; scene.add(item.root);
+      const onStand = era.screen === 'paper';
+      plinth.visible = !onStand;
+      item.root.position.set(0, onStand ? 0 : 0.74, 0);
+      item.root.updateMatrixWorld(true);
+    }
+    // the screen texture for this bot
+    screen = new EraScreen(era.screen, { botName: botLabel(), cps: era.cps });
+    const tex = new THREE.CanvasTexture(screen.canvas);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = !!era.flipY; // glTF UVs put v=0 at the top tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (era.screen === 'paper') {
+      current.screenMesh.material = new THREE.MeshStandardMaterial({ map: tex, color: '#dcd8ce', roughness: 0.95, side: THREE.DoubleSide });
+      glow.intensity = 0;
+    } else {
+      current.screenMesh.material = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff', emissiveMap: tex, emissiveIntensity: 1.2, roughness: 0.45, metalness: 0, envMapIntensity: 0.2 });
+      glow.color.set({ green: '#5dff8f', dos: '#3b4dff', win95: '#47b3b3' }[era.screen]);
+      glow.intensity = 0;
+    }
+    screen.texture = tex;
+    const c = new THREE.Box3().setFromObject(current.screenMesh).getCenter(new THREE.Vector3());
+    glow.position.set(c.x, c.y, c.z + 0.25);
+    frame(current);
+    if (changing) { camera.position.copy(aim.pos).add(new THREE.Vector3(0.25, 0.1, 0.6)); }
+  } catch (err) { console.error(err); screen = null; }
 
   const id = era.bots[lang];
   $('character').textContent = `${botLabel()}: ${brains[id].character}.`;
   if (id.startsWith('alice')) $('status').textContent = 'Loading A.L.I.C.E., about 7 MB';
   bot = await loadBot(id);
-  $('status').textContent = '';
+  $('status').textContent = renderer ? '' : NO_3D;
   $('say').disabled = false;
   const hello = bot.greeting();
   if (hello) botSays(hello);
@@ -211,7 +217,7 @@ function speak(text) {
 }
 
 function botSays(text) {
-  screen.say('bot', text);
+  screen?.say('bot', text);
   speak(bot?.lastSpoken !== undefined ? (bot.lastSpoken || text) : null);
   logLine('bot', text);
 }
@@ -220,9 +226,9 @@ $('talk').addEventListener('submit', (e) => {
   e.preventDefault();
   const text = $('say').value.trim();
   if (!text || !bot) return;
-  if (screen.busy) screen.finish();
-  $('say').value = ''; screen.setDraft('');
-  screen.say('you', text);
+  if (screen?.busy) screen.finish();
+  $('say').value = ''; screen?.setDraft('');
+  screen?.say('you', text);
   logLine('you', text);
   const reply = bot.respond(text);
   // a short pause, as if the machine were thinking
@@ -277,7 +283,7 @@ $('closeup').addEventListener('click', () => setZoom(view.zoom < 0.6 ? 1 : ZOOM_
 $('reset-view').addEventListener('click', resetView);
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h;
+  renderer?.setSize(w, h, false); camera.aspect = w / h;
   // narrow screens need the camera further back
   camera.fov = w / h < 1 ? 44 : 32;
   camera.updateProjectionMatrix();
@@ -298,7 +304,7 @@ function loop(now) {
   camera.position.lerp(want, 1 - Math.pow(0.02, dt));
   look.lerp(aim.target, 1 - Math.pow(0.01, dt));
   camera.lookAt(look);
-  renderer.render(scene, camera);
+  renderer?.render(scene, camera);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

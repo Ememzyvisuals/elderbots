@@ -26,6 +26,10 @@ for (const f of await readdir(dist)) {
   if (!f.endsWith('.html')) continue;
   const p = join(dist, f);
   const html = await readFile(p, 'utf8');
-  await writeFile(p, html.replaceAll('"elderbots/": "../../packages/"', '"elderbots/": "./packages/"'));
+  // a version on the page's own script and style, so a browser never mixes a new page with an old script
+  const v = Date.now().toString(36);
+  await writeFile(p, html
+    .replaceAll('"elderbots/": "../../packages/"', '"elderbots/": "./packages/"')
+    .replace(/(src|href)="([a-z-]+\.(?:js|css))"/g, `$1="$2?v=${v}"`));
 }
 console.log('Built the site into dist/');
